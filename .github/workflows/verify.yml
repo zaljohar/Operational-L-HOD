@@ -1,0 +1,186 @@
+name: Verify Operational L and HOD
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - id: inputs_check
+        name: Find project and verify the three stored proof exports
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/reports"
+          exec > >(tee "$RUNNER_TEMP/reports/inputs.log") 2>&1
+          if [[ ! -f lean-toolchain ]]; then cd OperationalUniverses; fi
+          mv verification "$RUNNER_TEMP/baseline"
+          mkdir verification
+          touch "$RUNNER_TEMP/fresh"
+          echo "PROJECT=$PWD" >> "$GITHUB_ENV"
+          grep -Fxq 'leanprover/lean4:v4.36.0' lean-toolchain
+          cp "$RUNNER_TEMP/baseline/locks/exports.sha256" "$RUNNER_TEMP/expected.sha256"
+          for label in challenge solution negative; do
+            xz -dc "exports/$label.export.xz" | sha256sum | sed "s/  -$/  $label.export/"
+          done > "$RUNNER_TEMP/stored.sha256"
+          diff -u "$RUNNER_TEMP/expected.sha256" "$RUNNER_TEMP/stored.sha256"
+          python3 scripts/audit_sources.py
+
+      - id: reviewed
+        name: Compare Lean source files with the reviewed release
+        run: |
+          cd "$PROJECT"
+          find OperationalUniverses ConcreteZF AuditProof -name '*.lean' -print | LC_ALL=C sort | xargs sha256sum > verification/reviewed-files.sha256
+          echo '611bc6ba11956a15721c5b289aa7c357f1b1af78f54de5ddcbd8bf2f951e9541  verification/reviewed-files.sha256' | sha256sum -c -
+
+      - name: Install pinned Lean with independent checkers
+        run: |
+          set -euo pipefail
+          exec > >(tee "$RUNNER_TEMP/reports/install.log") 2>&1
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst
+          echo '2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$PWD/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch required mathlib modules
+        run: |
+          cd "$PROJECT"
+          exec > >(tee "$RUNNER_TEMP/reports/cache.log") 2>&1
+          mapfile -t modules < <(awk '$1 == "import" && $2 ~ /^Mathlib[.]/ {print $2}' ConcreteZF/*.lean | sort -u)
+          lake exe cache get "${modules[@]}" || echo "::warning::Cache unavailable. Lake will build missing dependencies."
+
+
+      - id: proof
+        name: Build, audit at trust zero and replay all five locks
+        env:
+          WORKSPACE_ONLY: '1'
+        run: |
+          set -euo pipefail
+          cd "$PROJECT"
+          exec > >(tee "$RUNNER_TEMP/reports/check.log") 2>&1
+          bash scripts/check.sh
+          diff -u "$RUNNER_TEMP/expected.sha256" verification/locks/exports.sha256
+
+      - id: evidence
+        name: Check theorem signatures and dependencies for S1 through S7
+        if: always() && (steps.proof.outcome == 'success' || steps.proof.outcome == 'failure')
+        run: |
+          cd "$PROJECT"
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          import json, subprocess, sys
+          out = Path('verification/semantic')
+          out.mkdir(exist_ok=True)
+          groups = {
+            'S1 Language and binding': 'OperationalUniverses.FormulaCompiler.compile_correct ComparisonLogic.tr_ren ComparisonLogic.val_ren',
+            'S2 Rule fidelity': 'OperationalUniverses.StageClosure.relGenerated_iff_all_closed OriginalRules.derivable_iff_relGenerated OperationalUniverses.RelationalSignature.local_subset_original',
+            'S3 Schema coverage': 'ConstructibleReflection.separation ConstructibleReflection.replacement RelationalReflection.separation RelationalReflection.replacement',
+            'S4 Model integrity': 'relationalUniverse_innerModel_properties Constructibility.constructible_innerModel_properties relationalUniverse_eq_constructible ComparisonLogic.target_model',
+            'S5 Induction and recursion': 'ClassRecursion.stage_and_history_mem R_zero R_succ R_limit Constructibility.L_zero Constructibility.L_succ Constructibility.L_limit HStage_zero HStage_succ HStage_limit',
+            'S6 Assumptions and dependencies': 'R_stage_constructible L_stage_relational exists_R_iff_constructible namedOD_eq_OD namedHOD_eq_HOD mem_HStage_iff exists_HStage_iff_HOD',
+            'S7 Syntactic consistency of the naming extension': 'ComparisonLogic.sound ComparisonLogic.conservative ComparisonLogic.syntactic_transfer ComparisonLogic.interpretation ComparisonLogic.concrete_consistency'
+          }
+          results = {}
+          for label, names in groups.items():
+              tag = label.split()[0]
+              source = out / (tag + '.lean')
+              code = ['import OperationalUniverses','import ConcreteZF','import AuditProof','import Lean','open Lean']
+              for n in names.split():
+                  if not n.startswith(('OperationalUniverses.', 'ComparisonLogic.')):
+                      n = 'OperationalUniverses.ConcreteZF.' + n
+                  code += ['#check @'+n, '#print axioms '+n, 'run_cmd do',
+                           '  let n := `'+n,
+                           '  unless (← getConstInfo n).isTheorem do throwError "Expected theorem"',
+                           '  for a in ← collectAxioms n do',
+                           '    unless #[`propext, `Classical.choice, `Quot.sound].contains a do throwError m!"Unexpected axiom {a}"']
+              source.write_text('\n'.join(code)+'\n')
+              with (out / (tag+'.log')).open('w') as log:
+                  rc = subprocess.run(['lake','env','lean','--trust=0',str(source)],stdout=log,stderr=subprocess.STDOUT).returncode
+              ok = rc == 0
+              if tag == 'S6':
+                  ok = ok and Path('verification/all-theorems.log').is_file() and 'project theorem constants' in Path('verification/all-theorems.log').read_text()
+              results[label] = 'PASS' if ok else 'FAIL'
+              print(label, results[label], flush=True)
+              (out/'results.json').write_text(json.dumps(results,indent=2))
+          sys.exit(int('FAIL' in results.values()))
+          PYTHON
+
+      - name: Write reports and job summary
+        if: always()
+        env:
+          INPUTS_STATUS: ${{ steps.inputs_check.outcome }}
+          PROOF_STATUS: ${{ steps.proof.outcome }}
+          REVIEW_STATUS: ${{ steps.reviewed.outcome }}
+          AUDIT_STATUS: ${{ steps.evidence.outcome }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/reports"
+          if [[ -f "$RUNNER_TEMP/fresh" && -n "${PROJECT:-}" ]]; then
+            cp -r "$PROJECT/verification/." "$RUNNER_TEMP/reports/"
+            cp "$PROJECT/AUDIT.md" "$RUNNER_TEMP/reports/" || echo "::warning::Review document missing"
+          fi
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          import json,os,sys
+          root=Path(os.environ['RUNNER_TEMP'])/'reports'
+          root.mkdir(exist_ok=True)
+          def read(name):
+              p=root/name
+              return p.read_text().strip() if p.is_file() else ''
+          def lock(*names):
+              codes=[read('locks/'+name+'.exit') for name in names]
+              if '' in codes: return 'INCOMPLETE'
+              if any(c!='0' for c in codes): return 'FAIL'
+              return 'PASS'
+          checks={'Stored export hashes and source scan':os.getenv('INPUTS_STATUS','skipped'),
+                  'Build, kernel audit, replay and export comparison':os.getenv('PROOF_STATUS','skipped'),
+                  'Reviewed Lean sources unchanged':os.getenv('REVIEW_STATUS','skipped'),
+                  'Seven theorem groups':os.getenv('AUDIT_STATUS','skipped')}
+          checks={k:{'success':'PASS','failure':'FAIL'}.get(v,'INCOMPLETE') for k,v in checks.items()}
+          c=lock('comparator-solution')
+          neg=read('locks/comparator-negative.exit')
+          if not neg: c='INCOMPLETE'
+          elif neg=='0' or 'statement do not match' not in read('locks/comparator-negative.log'): c='FAIL'
+          locks={'1 Comparator and negative control':c,'2 Paranoid kernel':lock('paranoid'),
+                 '3 con-leche':lock('con-leche'),'4 con-ron':lock('con-ron'),'5 NanoDa and Lean4Lean':lock('nanoda','lean4lean')}
+          audits=json.loads(read('semantic/results.json') or '{}')
+          for i in range(1,8):
+              if not any(key.startswith(f'S{i} ') for key in audits): audits[f'S{i}']='INCOMPLETE'
+          ok=all(v=='PASS' for group in [checks,locks,audits] for v in group.values())
+          data={'result':'PASS' if ok else 'NOT PASSED','revision':os.getenv('GITHUB_SHA','Local verification'),
+                'toolchain':read('lean-version.txt'),'checks':checks,'locks':locks,'semantic_evidence':audits,
+                'axioms':read('all-theorems.log'),'comparator_mode':'Workspace only, without nested bubblewrap'}
+          lines=['# Operational L and HOD verification','', '**'+data['result']+'** · '+data['revision'],'',data['toolchain'],'',data['axioms'],'',
+                 'Comparator ran in workspace mode when invoked. Lock 1 requires rejection of the changed theorem statement.','',
+                 'The seven groups check formal evidence for the mathematical review in AUDIT.md. S7 concerns the conservative naming extension. A change to the reviewed Lean sources requires renewed review.']
+          for title,group in [('Verification steps',checks),('Five locks',locks),('Semantic audit evidence',audits)]:
+              lines+=['','## '+title,'','| Check | Result |','| --- | --- |']+['| '+k+' | '+v+' |' for k,v in group.items()]
+          lines+=['','See the locks and semantic directories for individual logs and the generated Lean checks. Missing results count as incomplete.']
+          summary='\n'.join(lines)+'\n'
+          (root/'REPORT.md').write_text(summary)
+          (root/'report.json').write_text(json.dumps(data,indent=2)+'\n')
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: f.write(summary)
+          print(summary)
+          sys.exit(int(not ok))
+          PYTHON
+
+      - name: Upload verification reports and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: operational-verification-${{ github.run_number }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/reports/
+          if-no-files-found: error
+          retention-days: 30
