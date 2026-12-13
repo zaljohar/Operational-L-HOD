@@ -1,0 +1,2 @@
+PASS: 86 Lean source files; no placeholders, custom axioms, or listed escape hatches.
+Source hygiene is separate from the endpoint-type and kernel-dependency checks in Audit.lean.

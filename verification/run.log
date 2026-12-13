@@ -1,0 +1,14 @@
+challenge.export: OK
+solution.export: OK
+negative.export: OK
+comparator-solution exit 0
+comparator-negative exit 1
+paranoid exit 0
+con-leche exit 0
+con-ron exit 0
+nanoda exit 0
+lean4lean exit 0
+challenge.export: OK
+solution.export: OK
+negative.export: OK
+All five locks accepted and the negative control was rejected.

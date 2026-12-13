@@ -1,0 +1,1113 @@
+--- a/ConcreteZF/AcceptedHierarchy.lean
++++ b/ConcreteZF/AcceptedHierarchy.lean
+@@ -12,6 +12,7 @@
+ -/
+ 
+ noncomputable section
++open scoped ZFSet
+ namespace OperationalUniverses.ConcreteZF
+ 
+ universe u
+@@ -46,9 +47,9 @@
+   rw [mem_acceptedStage_iff, _root_.ConcreteZF.mem_rankDomain]
+   constructor
+   · rintro ⟨h, _⟩
+-    exact False.elim ((not_lt_of_ge (Ordinal.zero_le _)) h)
++    exact False.elim ((not_lt_of_ge (bot_le)) h)
+   · intro h
+-    exact False.elim (ZFSet.not_mem_empty x h)
++    exact False.elim (ZFSet.notMem_empty x h)
+ 
+ theorem mem_acceptedStage_succ (Raw : ZFSet.{u} → Prop) (α : Ordinal.{u}) (x : ZFSet.{u}) :
+     x ∈ acceptedStage Raw (Order.succ α) ↔ Raw x ∧ x ⊆ acceptedStage Raw α := by
+@@ -81,7 +82,7 @@
+   exact and_comm
+ 
+ theorem mem_acceptedStage_limit (Raw : ZFSet.{u} → Prop)
+-    (δ : Ordinal.{u}) (hδ : δ.IsLimit) (x : ZFSet.{u}) :
++    (δ : Ordinal.{u}) (hδ : Order.IsSuccLimit δ) (x : ZFSet.{u}) :
+     x ∈ acceptedStage Raw δ ↔ ∃ β < δ, x ∈ acceptedStage Raw β := by
+   constructor
+   · intro hx
+@@ -96,7 +97,7 @@
+       ⟨_root_.ConcreteZF.rankDomain_mono hβ.le hrank, hher⟩
+ 
+ theorem acceptedStage_limit (Raw : ZFSet.{u} → Prop)
+-    (δ : Ordinal.{u}) (hδ : δ.IsLimit) :
++    (δ : Ordinal.{u}) (hδ : Order.IsSuccLimit δ) :
+     acceptedStage Raw δ = ⋃₀ ZFSet.range
+       (fun β : Set.Iio δ => acceptedStage Raw β.1) := by
+   apply ZFSet.ext
+--- a/ConcreteZF/CodedTruthDerivation.lean
++++ b/ConcreteZF/CodedTruthDerivation.lean
+@@ -170,7 +170,7 @@
+   have hdecode {m : Nat} {S t : ZFSet.{u}} (ht : RelationalUniverse t)
+       (heq : t = encode m S) : RelationalUniverse S := by
+     have h := QRCodedHierarchy.global_snd qrExtras qrPairCoding.supportLaws qrHierarchy ht
+-    simpa only [heq, encode, qrExtras, QR.snd_pair] using h
++    simpa only [heq, encode, qrExtras, QR.snd_pair] using! h
+   have henc (n : Nat) (T : ZFSet.{u}) (hT : RelationalUniverse T) :
+       RelationalUniverse (encode n T) :=
+     global_point_pair qrHierarchy (hierarchy_directed qrOps rfl)
+--- a/ConcreteZF/CodedTruthGraphs.lean
++++ b/ConcreteZF/CodedTruthGraphs.lean
+@@ -113,6 +113,6 @@
+     (finite_in_relationalUniverse _ ⟨n, rfl⟩) hA]
+   change (IsAssignment A (natSet n) s ∧ ¬ s ∈ P) ↔
+     s ∈ assignmentSpace A n \ P
+-  rw [ZFSet.mem_diff, mem_assignmentSpace]
++  rw [ZFSet.mem_sdiff, mem_assignmentSpace]
+ 
+ end OperationalUniverses.ConcreteZF.CodedTruthGraphs
+--- a/ConcreteZF/CodedTruthRuleGraphs.lean
++++ b/ConcreteZF/CodedTruthRuleGraphs.lean
+@@ -71,7 +71,7 @@
+  theorem decode_relational {n : Nat} {S z : ZFSet.{u}}
+     (hz : RelationalUniverse z) (he : z = encode n S) : RelationalUniverse S := by
+   have h := QRCodedHierarchy.global_snd qrExtras qrPairCoding.supportLaws qrHierarchy hz
+-  simpa only [he, encode, qrExtras, QR.snd_pair] using h
++  simpa only [he, encode, qrExtras, QR.snd_pair] using! h
+ 
+  theorem conjunctionRuleGraph_correct (A z a b : ZFSet.{u})
+     (hz : RelationalUniverse z) (ha : RelationalUniverse a) (hb : RelationalUniverse b) :
+--- a/ConcreteZF/CodedTruthSets.lean
++++ b/ConcreteZF/CodedTruthSets.lean
+@@ -71,7 +71,7 @@
+   apply ZFSet.ext
+   intro s
+   rw [mem_truthSet]
+-  simp only [Formula.holds, and_false, exists_false, ZFSet.not_mem_empty]
++  simp only [Formula.holds, and_false, exists_false, ZFSet.notMem_empty]
+ 
+ theorem truthSet_conj (A : ZFSet.{u}) {n : Nat} (p q : Formula n) :
+     truthSet A (.conj p q) = truthSet A p ∩ truthSet A q := by
+@@ -88,10 +88,10 @@
+   · intro a ha
+     have hag : assignmentGraph a ∈ assignmentSpace A n :=
+       (mem_assignmentSpace A _ n).mpr (assignmentGraph_isAssignment A a ha)
+-    rw [ZFSet.mem_diff, graph_mem_truthSet, graph_mem_truthSet]
++    rw [ZFSet.mem_sdiff, graph_mem_truthSet, graph_mem_truthSet]
+     simp only [ha, hag, true_and, Formula.holds]
+   · intro s hs
+-    exact (ZFSet.mem_diff.mp hs).1
++    exact (ZFSet.mem_sdiff.mp hs).1
+ 
+ def atomRel (member : Bool) (x y : ZFSet.{u}) : Prop := if member then x ∈ y else x = y
+ 
+--- a/ConcreteZF/Constructible.lean
++++ b/ConcreteZF/Constructible.lean
+@@ -17,6 +17,7 @@
+ -/
+ 
+ noncomputable section
++open scoped ZFSet
+ 
+ namespace OperationalUniverses.ConcreteZF.Constructibility
+ 
+@@ -27,11 +28,11 @@
+ 
+ /-- A small type of formulas with their finite tuples of local parameters. -/
+ abbrev Name (X : ZFSet.{u}) : Type u :=
+-  Σ n : Nat, Formula (n + 1) × (Fin n → Shrink.{u} X.toSet)
+-
+-def nameParams (X : ZFSet.{u}) {n : Nat} (params : Fin n → Shrink.{u} X.toSet) :
++  Σ n : Nat, Formula (n + 1) × (Fin n → Shrink.{u} X)
++
++def nameParams (X : ZFSet.{u}) {n : Nat} (params : Fin n → Shrink.{u} X) :
+     Assignment ZFSet.{u} n :=
+-  fun i => ((equivShrink X.toSet).symm (params i)).val
++  fun i => ((equivShrink X).symm (params i)).val
+ 
+ def nameValue (X : ZFSet.{u}) (name : Name X) : ZFSet.{u} :=
+   ZFSet.sep (fun z => name.2.1.holds (fun x y => x ∈ y) (fun x => x ∈ X)
+@@ -52,12 +53,12 @@
+   · rintro ⟨⟨n, p, params⟩, rfl⟩
+     refine ⟨n, nameParams X params, p, ?_, ?_⟩
+     · intro i
+-      exact ((equivShrink X.toSet).symm (params i)).property
++      exact ((equivShrink X).symm (params i)).property
+     · intro z
+       exact ZFSet.mem_sep
+   · rintro ⟨n, params, p, hparams, hY⟩
+-    refine ⟨⟨n, p, fun i => equivShrink X.toSet ⟨params i, hparams i⟩⟩, ?_⟩
+-    have hp : nameParams X (fun i => equivShrink X.toSet ⟨params i, hparams i⟩) =
++    refine ⟨⟨n, p, fun i => equivShrink X ⟨params i, hparams i⟩⟩, ?_⟩
++    have hp : nameParams X (fun i => equivShrink X ⟨params i, hparams i⟩) =
+         params := by
+       funext i
+       simp only [nameParams, Equiv.symm_apply_apply]
+@@ -170,16 +171,16 @@
+     exact Fin.cases ha (fun _ => hb) i
+   · intro z
+     change z ∈ a \ b ↔ z ∈ X ∧ (z ∈ a ∧ ¬ z ∈ b)
+-    rw [ZFSet.mem_diff]
++    rw [ZFSet.mem_sdiff]
+     exact and_iff_bounded (fun hz => hX a ha hz)
+ 
+ theorem sUnion_mem_Def {X a : ZFSet.{u}} (hX : X.IsTransitive)
+-    (ha : a ∈ X) : (⋃₀ a : ZFSet) ∈ Def X := by
++    (ha : a ∈ X) : (ZFSet.sUnion a : ZFSet) ∈ Def X := by
+   apply (mem_Def_iff_formula X _).mpr
+   refine ⟨1, (fun _ => a),
+     .existsFirst (.conj (.member 0 2) (.member 1 0)), (fun _ => ha), ?_⟩
+   intro z
+-  change z ∈ (⋃₀ a : ZFSet) ↔ z ∈ X ∧ ∃ y, y ∈ X ∧ (y ∈ a ∧ z ∈ y)
++  change z ∈ (ZFSet.sUnion a : ZFSet) ↔ z ∈ X ∧ ∃ y, y ∈ X ∧ (y ∈ a ∧ z ∈ y)
+   rw [ZFSet.mem_sUnion]
+   constructor
+   · rintro ⟨y, hy, hz⟩
+@@ -199,12 +200,12 @@
+ @[simp] theorem L_succ (a : Ordinal.{u}) : L (succ a) = Def (L a) := by
+   simp only [L, Ordinal.limitRecOn_succ]
+ 
+-theorem L_limit (a : Ordinal.{u}) (ha : a.IsLimit) :
++theorem L_limit (a : Ordinal.{u}) (ha : Order.IsSuccLimit a) :
+     L a = ⋃₀ ZFSet.range (fun b : Iio a => L b.val) := by
+   unfold L
+   rw [Ordinal.limitRecOn_limit _ _ _ _ ha]
+ 
+-theorem mem_L_limit (a : Ordinal.{u}) (ha : a.IsLimit) (x : ZFSet.{u}) :
++theorem mem_L_limit (a : Ordinal.{u}) (ha : Order.IsSuccLimit a) (x : ZFSet.{u}) :
+     x ∈ L a ↔ ∃ b < a, x ∈ L b := by
+   rw [L_limit a ha, ZFSet.mem_sUnion]
+   simp only [ZFSet.mem_range, Set.mem_range]
+@@ -217,8 +218,8 @@
+ theorem L_transitive (a : Ordinal.{u}) : (L a).IsTransitive := by
+   induction a using Ordinal.limitRecOn with
+   | zero => simpa only [L_zero] using ZFSet.isTransitive_empty
+-  | succ a ih => simpa only [L_succ] using Def_transitive ih
+-  | isLimit a ha ih =>
++  | add_one a ih => change (L (succ a)).IsTransitive; simpa only [L_succ] using Def_transitive ih
++  | limit a ha ih =>
+     intro x hx y hy
+     obtain ⟨b, hb, hxb⟩ := (mem_L_limit a ha x).mp hx
+     exact (mem_L_limit a ha y).mpr ⟨b, hb, ih b hb x hxb hy⟩
+@@ -236,14 +237,14 @@
+   induction b using Ordinal.limitRecOn generalizing a with
+   | zero =>
+     intro hab x hx
+-    have : a = 0 := le_antisymm hab (Ordinal.zero_le a)
++    have : a = 0 := le_antisymm hab (bot_le)
+     simpa only [this] using hx
+-  | succ b ih =>
++  | add_one b ih =>
+     intro hab x hx
+     rcases lt_or_eq_of_le hab with hlt | rfl
+     · exact L_step_subset b (ih a (lt_succ_iff.mp hlt) hx)
+     · exact hx
+-  | isLimit b hb ih =>
++  | limit b hb ih =>
+     intro hab x hx
+     rcases lt_or_eq_of_le hab with hlt | rfl
+     · exact (mem_L_limit b hb x).mpr ⟨a, hlt, hx⟩
+@@ -266,7 +267,7 @@
+     (hA : ∀ x, x ∈ A → Constructible x) :
+     ∃ a : Ordinal.{u}, A ⊆ L a := by
+   classical
+-  have witnesses : ∀ x : A.toSet, ∃ a : Ordinal.{u}, x.val ∈ L a :=
++  have witnesses : ∀ x : A, ∃ a : Ordinal.{u}, x.val ∈ L a :=
+     fun x => hA x.val x.property
+   choose f hf using witnesses
+   refine ⟨iSup f, ?_⟩
+@@ -332,7 +333,7 @@
+   exact diff_mem_Def (L_transitive c) hac hbc
+ 
+ theorem constructible_sUnion {a : ZFSet.{u}} (ha : Constructible a) :
+-    Constructible (⋃₀ a : ZFSet) := by
++    Constructible (ZFSet.sUnion a : ZFSet) := by
+   obtain ⟨c, hac⟩ := ha
+   refine ⟨succ c, ?_⟩
+   rw [L_succ]
+--- a/ConcreteZF/ConstructibleClosedStages.lean
++++ b/ConcreteZF/ConstructibleClosedStages.lean
+@@ -21,7 +21,7 @@
+ variable {K : Type v} [Small.{u} K]
+ 
+ def unaryImages (f : K → ZFSet.{u} → ZFSet.{u}) (a : Ordinal.{u}) : ZFSet.{u} :=
+-  ZFSet.range (fun p : K × (L a).toSet => f p.1 p.2.val)
++  ZFSet.range (fun p : K × (L a) => f p.1 p.2.val)
+ 
+ theorem unaryImages_members_constructible (f : K → ZFSet.{u} → ZFSet.{u})
+     (hf : ∀ k x, Constructible x → Constructible (f k x)) (a : Ordinal.{u}) :
+@@ -88,9 +88,9 @@
+ 
+ theorem unaryClosureLevel_isLimit (f : K → ZFSet.{u} → ZFSet.{u})
+     (hf : ∀ k x, Constructible x → Constructible (f k x)) (a : Ordinal.{u}) :
+-    (unaryClosureLevel f hf a).IsLimit := by
+-  apply Ordinal.isLimit_iff.mpr
+-  refine ⟨ne_of_gt (lt_of_le_of_lt (Ordinal.zero_le a) (unaryClosureLevel_gt f hf a)), ?_⟩
++    Order.IsSuccLimit (unaryClosureLevel f hf a) := by
++  apply Ordinal.isSuccLimit_iff.mpr
++  refine ⟨ne_of_gt (lt_of_le_of_lt (bot_le) (unaryClosureLevel_gt f hf a)), ?_⟩
+   apply isSuccPrelimit_iff_succ_lt.mpr
+   intro b hb
+   obtain ⟨n, hn⟩ := Ordinal.lt_iSup_iff.mp hb
+@@ -113,7 +113,7 @@
+ closure assumption about the L hierarchy. -/
+ theorem exists_unary_closed_L_level (f : K → ZFSet.{u} → ZFSet.{u})
+     (hf : ∀ k x, Constructible x → Constructible (f k x)) (a : Ordinal.{u}) :
+-    ∃ b : Ordinal.{u}, a < b ∧ b.IsLimit ∧
++    ∃ b : Ordinal.{u}, a < b ∧ Order.IsSuccLimit b ∧
+       ∀ k x, x ∈ L b → f k x ∈ L b :=
+   ⟨unaryClosureLevel f hf a, unaryClosureLevel_gt f hf a,
+     unaryClosureLevel_isLimit f hf a, fun k _ hx => unaryClosureLevel_closed f hf a k hx⟩
+--- a/ConcreteZF/ConstructibleOperationGraphs.lean
++++ b/ConcreteZF/ConstructibleOperationGraphs.lean
+@@ -324,7 +324,7 @@
+     (extend Y (fun i : Fin 0 => Fin.elim0 i)) ↔ _
+   apply comprehensionGraph_class _ _ _ _ hY empty_constructible
+   intro z _
+-  exact ⟨False.elim, fun h => ZFSet.not_mem_empty z h⟩
++  exact ⟨False.elim, fun h => ZFSet.notMem_empty z h⟩
+ 
+ theorem binaryUnionGraph_class {A B Y : ZFSet.{u}}
+     (hA : Constructible A) (hB : Constructible B) (hY : Constructible Y) :
+@@ -349,15 +349,15 @@
+       (extend Y (extend A (fun _ : Fin 1 => B))) ↔ Y = A \ B := by
+   apply comprehensionGraph_class _ _ _ _ hY (constructible_diff hA hB)
+   intro z _
+-  exact ZFSet.mem_diff.symm
++  exact ZFSet.mem_sdiff.symm
+ 
+ theorem unionGraph_class {A Y : ZFSet.{u}}
+     (hA : Constructible A) (hY : Constructible Y) :
+     unionGraph.holds QR.zmem Constructible
+-      (extend Y (fun _ : Fin 1 => A)) ↔ Y = ⋃₀ A := by
++      (extend Y (fun _ : Fin 1 => A)) ↔ Y = ZFSet.sUnion A := by
+   apply comprehensionGraph_class _ _ _ _ hY (constructible_sUnion hA)
+   intro z _
+-  change (∃ a, Constructible a ∧ a ∈ A ∧ z ∈ a) ↔ z ∈ ⋃₀ A
++  change (∃ a, Constructible a ∧ a ∈ A ∧ z ∈ a) ↔ z ∈ ZFSet.sUnion A
+   rw [ZFSet.mem_sUnion]
+   exact ⟨fun ⟨a, _, ha, hz⟩ => ⟨a, ha, hz⟩,
+     fun ⟨a, ha, hz⟩ => ⟨a, constructible_transitive hA ha, ha, hz⟩⟩
+--- a/ConcreteZF/ConstructibleOrdinals.lean
++++ b/ConcreteZF/ConstructibleOrdinals.lean
+@@ -23,12 +23,13 @@
+ theorem rank_L_le (α : Ordinal.{u}) : ZFSet.rank (L α) ≤ α := by
+   induction α using Ordinal.limitRecOn with
+   | zero => simp only [L_zero, ZFSet.rank_empty, le_refl]
+-  | succ α ih =>
++  | add_one α ih =>
++    change ZFSet.rank (L (Order.succ α)) ≤ Order.succ α
+     rw [L_succ]
+     apply ZFSet.rank_le_iff.mpr
+     intro x hx
+     exact lt_of_le_of_lt ((ZFSet.rank_mono (mem_Def_subset hx)).trans ih) (lt_succ α)
+-  | isLimit α hα ih =>
++  | limit α hα ih =>
+     apply ZFSet.rank_le_iff.mpr
+     intro x hx
+     obtain ⟨β, hβα, hxβ⟩ := (mem_L_limit α hα x).mp hx
+@@ -78,8 +79,8 @@
+ /-- The actual ordinal alpha appears at its usual constructible successor
+ stage.  The equality with the set of ordinals in L_alpha is proved below. -/
+ theorem ordinalSet_mem_L_succ (α : Ordinal.{u}) : ordinalSet α ∈ L (succ α) := by
+-  induction α using Ordinal.induction with
+-  | h α ih =>
++  induction α using WellFoundedLT.induction with
++  | ind α ih =>
+     rw [L_succ]
+     apply (mem_Def_iff_formula (L α) (ordinalSet α)).mpr
+     refine ⟨0, (fun i => Fin.elim0 i), ordinalFormula, (fun i => Fin.elim0 i), ?_⟩
+--- a/ConcreteZF/ConstructibleZF.lean
++++ b/ConcreteZF/ConstructibleZF.lean
+@@ -33,7 +33,7 @@
+     (hx : StagePred α x) : Constructible x := ⟨α, hx⟩
+ 
+ abbrev StageAssignment (α : Ordinal.{u}) (n : Nat) :=
+-  Fin n → (L α).toSet
++  Fin n → (L α)
+ 
+ abbrev WitnessIndex {n : Nat} (p : Formula (n + 1)) (α : Ordinal.{u}) :=
+   {a : StageAssignment α n // ∃ x : ZFSet.{u}, Constructible x ∧
+@@ -120,10 +120,10 @@
+     α < reflectingOrdinal p α := stageSequence_lt p α 0
+ 
+ theorem reflectingOrdinal_isLimit {n : Nat} (p : Formula n) (α : Ordinal.{u}) :
+-    (reflectingOrdinal p α).IsLimit := by
+-  rw [Ordinal.isLimit_iff, Order.isSuccPrelimit_iff_succ_lt]
+-  constructor
+-  · exact ne_of_gt ((Ordinal.zero_le α).trans_lt (lt_reflectingOrdinal p α))
++    Order.IsSuccLimit (reflectingOrdinal p α) := by
++  rw [Ordinal.isSuccLimit_iff, Order.isSuccPrelimit_iff_succ_lt]
++  constructor
++  · exact ne_of_gt ((bot_le).trans_lt (lt_reflectingOrdinal p α))
+   · intro β hβ
+     obtain ⟨k, hk⟩ := Ordinal.lt_iSup_iff.mp hβ
+     exact (Order.succ_le_iff.mpr hk).trans_lt (stageSequence_lt p α k)
+@@ -157,7 +157,7 @@
+ /-- Every finite formula about the independently defined constructible universe reflects to
+ arbitrarily high nonzero limit stages of its constructible hierarchy. -/
+ theorem exists_reflecting_limit {n : Nat} (p : Formula n) (α : Ordinal.{u}) :
+-    ∃ θ : Ordinal.{u}, α < θ ∧ θ.IsLimit ∧
++    ∃ θ : Ordinal.{u}, α < θ ∧ Order.IsSuccLimit θ ∧
+       ∀ a : Assignment ZFSet.{u} n, TupleIn (fun x => x ∈ L θ) a →
+         (p.holds zmem (fun x => x ∈ L θ) a ↔
+           p.holds zmem Constructible a) :=
+@@ -285,7 +285,7 @@
+     ∃ B : ZFSet.{u}, Constructible B ∧ ∀ y,
+       y ∈ B ↔ Constructible y ∧
+         ∃ x, x ∈ A ∧ p.holds zmem Constructible (extend y (extend x params)) := by
+-  choose f hfC hfp using fun x : A.toSet => htotal x.1 x.2
++  choose f hfC hfp using fun x : A => htotal x.1 x.2
+   let T : ZFSet.{u} := ZFSet.range f
+   have hTC : ∀ y, y ∈ T → Constructible y := by
+     intro y hy
+--- a/ConcreteZF/FiniteAssignments.lean
++++ b/ConcreteZF/FiniteAssignments.lean
+@@ -93,20 +93,20 @@
+     exact assignmentGraph_isAssignment A a ha
+ 
+ def assignmentSpace (A : ZFSet.{u}) (n : Nat) : ZFSet.{u} :=
+-  ZFSet.range (fun a : Fin n → Shrink.{u} A.toSet =>
+-    assignmentGraph (fun i => ((equivShrink A.toSet).symm (a i)).val))
++  ZFSet.range (fun a : Fin n → Shrink.{u} A =>
++    assignmentGraph (fun i => ((equivShrink A).symm (a i)).val))
+ 
+ theorem mem_assignmentSpace (A s : ZFSet.{u}) (n : Nat) :
+     s ∈ assignmentSpace A n ↔ IsAssignment A (natSet n) s := by
+   rw [assignmentSpace, ZFSet.mem_range, isAssignment_iff_graph]
+   constructor
+   · rintro ⟨a, rfl⟩
+-    exact ⟨fun i => ((equivShrink A.toSet).symm (a i)).val,
+-      fun i => ((equivShrink A.toSet).symm (a i)).property, rfl⟩
++    exact ⟨fun i => ((equivShrink A).symm (a i)).val,
++      fun i => ((equivShrink A).symm (a i)).property, rfl⟩
+   · rintro ⟨a, ha, rfl⟩
+-    refine ⟨fun i => equivShrink A.toSet ⟨a i, ha i⟩, ?_⟩
+-    have heq : (fun i : Fin n => ((equivShrink A.toSet).symm
+-        (equivShrink A.toSet ⟨a i, ha i⟩)).val) = a := by
++    refine ⟨fun i => equivShrink A ⟨a i, ha i⟩, ?_⟩
++    have heq : (fun i : Fin n => ((equivShrink A).symm
++        (equivShrink A ⟨a i, ha i⟩)).val) = a := by
+       funext i
+       simp only [Equiv.symm_apply_apply]
+     exact congrArg assignmentGraph heq
+--- a/ConcreteZF/FiniteTrace.lean
++++ b/ConcreteZF/FiniteTrace.lean
+@@ -12,6 +12,7 @@
+ -/
+ 
+ noncomputable section
++open scoped ZFSet
+ 
+ namespace OperationalUniverses.ConcreteZF.FiniteTrace
+ 
+@@ -28,7 +29,7 @@
+ 
+ theorem natSet_mem_natSet (i j : Nat) : QR.natSet.{u} i ∈ QR.natSet j ↔ i < j := by
+   induction j with
+-  | zero => simp only [QR.natSet, ZFSet.not_mem_empty, Nat.not_lt_zero]
++  | zero => simp only [QR.natSet, ZFSet.notMem_empty, Nat.not_lt_zero]
+   | succ j ih =>
+     change QR.natSet i ∈ insert (QR.natSet j) (QR.natSet j) ↔ i < j + 1
+     rw [ZFSet.mem_insert_iff, natSet_injective.eq_iff, ih]
+@@ -107,7 +108,7 @@
+ theorem range_fin_zero (f : Fin 0 → ZFSet.{u}) : ZFSet.range f = ∅ := by
+   apply ZFSet.ext
+   intro z
+-  simp only [ZFSet.mem_range, Set.mem_range, ZFSet.not_mem_empty, iff_false]
++  simp only [ZFSet.mem_range, Set.mem_range, ZFSet.notMem_empty, iff_false]
+   rintro ⟨i, _⟩
+   exact Fin.elim0 i
+ 
+--- a/ConcreteZF/HOD.lean
++++ b/ConcreteZF/HOD.lean
+@@ -18,6 +18,7 @@
+ -/
+ 
+ noncomputable section
++open scoped ZFSet
+ namespace OperationalUniverses.ConcreteZF
+ 
+ universe u
+@@ -32,7 +33,7 @@
+     namingSeed θ x → OD x := by
+   exact DefinableNaming.seed_semantic_sound ZFSet.IsOrdinal namingBase
+     (SetOperationDefinability.seedGraphs_of_semantics qrPairCoding.faithfulSemantics
+-      ZFSet.not_mem_empty QR.pair_firstOrderDefinable)
++      ZFSet.notMem_empty QR.pair_firstOrderDefinable)
+     (fun θ => _root_.ConcreteZF.RankDomainDefinability.rankDomain_semanticOD θ.1)
+ 
+ theorem naming_operation_sound :
+@@ -67,7 +68,7 @@
+     HStage (Order.succ α) = (ZFSet.powerset (HStage α)).sep NamedOD :=
+   acceptedStage_succ NamedOD α
+ 
+-theorem HStage_limit (δ : Ordinal.{u}) (hδ : δ.IsLimit) :
++theorem HStage_limit (δ : Ordinal.{u}) (hδ : Order.IsSuccLimit δ) :
+     HStage δ = ⋃₀ ZFSet.range (fun β : Set.Iio δ => HStage β.1) :=
+   acceptedStage_limit NamedOD δ hδ
+ 
+--- a/ConcreteZF/Hierarchy.lean
++++ b/ConcreteZF/Hierarchy.lean
+@@ -19,6 +19,7 @@
+ -/
+ 
+ noncomputable section
++open scoped ZFSet
+ 
+ namespace OperationalUniverses.ConcreteZF
+ 
+@@ -45,8 +46,8 @@
+   | binary : BinarySymbol → RelTerm A → RelTerm A → RelTerm A
+ 
+ def evalTerm (ops : SetOps ZFSet.{u}) (X : ZFSet.{u}) :
+-    RelTerm (Shrink.{u} X.toSet) → ZFSet.{u}
+-  | .atom i => ops.singleton ((equivShrink X.toSet).symm i).val
++    RelTerm (Shrink.{u} X) → ZFSet.{u}
++  | .atom i => ops.singleton ((equivShrink X).symm i).val
+   | .seed .empty => ops.empty
+   | .seed .diag => ops.diag X
+   | .seed .membership => ops.membershipRel X
+@@ -71,12 +72,12 @@
+ theorem generated_has_term (ops : SetOps ZFSet.{u})
+     (mem_eq : ops.mem = fun x y => x ∈ y) {X x : ZFSet.{u}}
+     (hx : RelGenerated ops X x) :
+-    ∃ t : RelTerm (Shrink.{u} X.toSet), evalTerm ops X t = x := by
++    ∃ t : RelTerm (Shrink.{u} X), evalTerm ops X t = x := by
+   induction hx with
+   | empty => exact ⟨.seed .empty, rfl⟩
+   | @singleton y hx =>
+     have hm : y ∈ X := by simpa only [mem_eq] using hx
+-    refine ⟨.atom (equivShrink X.toSet ⟨y, hm⟩), ?_⟩
++    refine ⟨.atom (equivShrink X ⟨y, hm⟩), ?_⟩
+     simp only [evalTerm, Equiv.symm_apply_apply]
+   | diag => exact ⟨.seed .diag, rfl⟩
+   | membershipRel => exact ⟨.seed .membership, rfl⟩
+@@ -146,12 +147,12 @@
+     R ops (succ a) = relationalHull ops (R ops a) := by
+   simp only [R, Ordinal.limitRecOn_succ]
+ 
+-theorem R_limit (ops : SetOps ZFSet.{u}) (a : Ordinal.{u}) (ha : a.IsLimit) :
++theorem R_limit (ops : SetOps ZFSet.{u}) (a : Ordinal.{u}) (ha : Order.IsSuccLimit a) :
+     R ops a = ⋃₀ ZFSet.range (fun b : Iio a => R ops b.val) := by
+   unfold R
+   rw [Ordinal.limitRecOn_limit _ _ _ _ ha]
+ 
+-theorem mem_R_limit (ops : SetOps ZFSet.{u}) (a : Ordinal.{u}) (ha : a.IsLimit)
++theorem mem_R_limit (ops : SetOps ZFSet.{u}) (a : Ordinal.{u}) (ha : Order.IsSuccLimit a)
+     (x : ZFSet.{u}) : x ∈ R ops a ↔ ∃ b < a, x ∈ R ops b := by
+   rw [R_limit ops a ha, ZFSet.mem_sUnion]
+   simp only [ZFSet.mem_range, Set.mem_range]
+@@ -174,14 +175,14 @@
+   induction b using Ordinal.limitRecOn generalizing a with
+   | zero =>
+     intro hab x hx
+-    have : a = 0 := le_antisymm hab (Ordinal.zero_le a)
++    have : a = 0 := le_antisymm hab (bot_le)
+     simpa only [this] using hx
+-  | succ b ih =>
++  | add_one b ih =>
+     intro hab x hx
+     rcases lt_or_eq_of_le hab with hlt | rfl
+     · exact R_step_subset ops mem_eq b x (ih a (lt_succ_iff.mp hlt) x hx)
+     · exact hx
+-  | isLimit b hb ih =>
++  | limit b hb ih =>
+     intro hab x hx
+     rcases lt_or_eq_of_le hab with hlt | rfl
+     · exact (mem_R_limit ops b hb x).mpr ⟨a, hlt, hx⟩
+@@ -217,8 +218,8 @@
+     HierarchyTransitivity.EarlierOrigins (hierarchy ops mem_eq) (· < ·) := by
+   intro a x hx
+   have hx' : x ∈ R ops a := by simpa only [hierarchy, mem_eq] using hx
+-  rcases Ordinal.zero_or_succ_or_limit a with rfl | ⟨b, rfl⟩ | ha
+-  · exact False.elim (ZFSet.not_mem_empty x (by simpa only [R_zero] using hx'))
++  rcases Ordinal.zero_or_succ_or_isSuccLimit a with rfl | ⟨b, rfl⟩ | ha
++  · exact False.elim (ZFSet.notMem_empty x (by simpa only [R_zero] using hx'))
+   · refine ⟨b, lt_succ b, ?_⟩
+     rw [R_succ] at hx'
+     exact (mem_relationalHull ops mem_eq (R ops b) x).mp hx'
+@@ -234,9 +235,9 @@
+     LComparison.StageBounded (hierarchy ops mem_eq) := by
+   classical
+   intro A hA
+-  have witnesses : ∀ x : A.toSet, ∃ a : Ordinal.{u}, x.val ∈ R ops a := by
++  have witnesses : ∀ x : A, ∃ a : Ordinal.{u}, x.val ∈ R ops a := by
+     intro x
+-    have hx : ops.mem x.val A := by simpa only [mem_eq] using x.property
++    have hx : ops.mem x.val A := by simpa only [mem_eq] using! x.property
+     obtain ⟨a, ha⟩ := hA x.val hx
+     exact ⟨a, by simpa only [hierarchy, mem_eq] using ha⟩
+   choose f hf using witnesses
+--- a/ConcreteZF/OperationalTraceFormula.lean
++++ b/ConcreteZF/OperationalTraceFormula.lean
+@@ -1,3 +1,4 @@
++import Mathlib.Tactic.FinCases
+ import ConcreteZF.OperationalTraces
+ 
+ /-!
+@@ -263,7 +264,7 @@
+ theorem derivationFormula_correct {C : ZFSet.{u} → Prop}
+     (htrans : Hereditary.TransitiveClass QR.zmem C) (hω : C ZFSet.omega)
+     (hempty : C ∅) (hinsert : ∀ x A, C x → C A → C (insert x A))
+-    (hunion : ∀ A, C A → C (⋃₀ A : ZFSet))
++    (hunion : ∀ A, C A → C (ZFSet.sUnion A : ZFSet))
+     (hpair : ∀ a b, C a → C b → C (QR.pair a b))
+     (hsnd : ∀ t, C t → C (QR.snd t))
+     (rules : RuleSystem.{u+1,v} ZFSet.{u}) (seed : ZFSet.{u} → Prop)
+--- a/ConcreteZF/OperationalTraces.lean
++++ b/ConcreteZF/OperationalTraces.lean
+@@ -94,8 +94,8 @@
+ theorem valid_sound {rules : RuleSystem.{u+1,v} ZFSet.{u}} {seed : ZFSet.{u} → Prop}
+     {T : ZFSet.{u}} (hT : Valid rules seed T) (n : Nat) (x : ZFSet.{u})
+     (hx : QR.pair (QR.natSet n) x ∈ T) : Derivable rules seed x := by
+-  induction n using Nat.strong_induction_on generalizing x with
+-  | h n ih =>
++  induction n using Nat.strongRecOn generalizing x with
++  | ind n ih =>
+     rcases hT n x hx with hseed | ⟨s, a, indices, hprev, hr⟩
+     · exact .basic hseed
+     · exact .step s a x hr (fun i => ih (indices i) (hprev i).1 (a i) (hprev i).2)
+@@ -116,7 +116,7 @@
+ theorem derivable_hasTrace {C : ZFSet.{u} → Prop} {rules : RuleSystem.{u+1,v} ZFSet.{u}}
+     {seed : ZFSet.{u} → Prop}
+     (hempty : C ∅) (hinsert : ∀ x A, C x → C A → C (insert x A))
+-    (hunion : ∀ A, C A → C (⋃₀ A : ZFSet))
++    (hunion : ∀ A, C A → C (ZFSet.sUnion A : ZFSet))
+     (hnat : ∀ n, C (QR.natSet n))
+     (hpair : ∀ a b, C a → C b → C (QR.pair a b))
+     (hseed : ∀ x, seed x → C x)
+@@ -148,7 +148,7 @@
+ theorem derivable_iff_hasTrace {C : ZFSet.{u} → Prop} {rules : RuleSystem.{u+1,v} ZFSet.{u}}
+     {seed : ZFSet.{u} → Prop}
+     (hempty : C ∅) (hinsert : ∀ x A, C x → C A → C (insert x A))
+-    (hunion : ∀ A, C A → C (⋃₀ A : ZFSet)) (hnat : ∀ n, C (QR.natSet n))
++    (hunion : ∀ A, C A → C (ZFSet.sUnion A : ZFSet)) (hnat : ∀ n, C (QR.natSet n))
+     (hpair : ∀ a b, C a → C b → C (QR.pair a b))
+     (hseed : ∀ x, seed x → C x)
+     (hclosed : ∀ s a x, (∀ i, C (a i)) → rules.rule s a x → C x)
+--- a/ConcreteZF/OrdinalCodes.lean
++++ b/ConcreteZF/OrdinalCodes.lean
+@@ -20,7 +20,7 @@
+ 
+ theorem ordinalSet_eq (α : Ordinal.{u}) :
+     ordinalSet α = ZFSet.range (fun β : Set.Iio α => ordinalSet β.1) :=
+-  WellFounded.fix_eq _ _ α
++  WellFounded.fix_eq Ordinal.lt_wf _ α
+ 
+ theorem mem_ordinalSet (x : ZFSet.{u}) (α : Ordinal.{u}) :
+     x ∈ ordinalSet α ↔ ∃ β < α, x = ordinalSet β := by
+@@ -33,8 +33,8 @@
+ 
+ @[simp] theorem rank_ordinalSet (α : Ordinal.{u}) :
+     ZFSet.rank (ordinalSet α) = α := by
+-  induction α using Ordinal.induction with
+-  | h α ih =>
++  induction α using WellFoundedLT.induction with
++  | ind α ih =>
+     apply le_antisymm
+     · apply ZFSet.rank_le_iff.mpr
+       intro y hy
+@@ -82,9 +82,9 @@
+   rw [mem_ordinalSet]
+   constructor
+   · rintro ⟨β, hβ, _⟩
+-    exact False.elim ((not_lt_of_ge (Ordinal.zero_le β)) hβ)
++    exact False.elim ((not_lt_of_ge (bot_le)) hβ)
+   · intro h
+-    exact False.elim (ZFSet.not_mem_empty x h)
++    exact False.elim (ZFSet.notMem_empty x h)
+ 
+ /-- Every actual ordinal set is its rank's von Neumann code. -/
+ theorem ordinalSet_rank_of_isOrdinal (x : ZFSet.{u}) (hx : x.IsOrdinal) :
+--- a/ConcreteZF/OriginalRules.lean
++++ b/ConcreteZF/OriginalRules.lean
+@@ -22,7 +22,12 @@
+ inductive Op
+   | binaryUnion | intersection | difference | unionSet | product
+   | domain | converse | compose | singletonLift
+-  deriving DecidableEq, Fintype
++  deriving DecidableEq
++
++instance : Fintype Op where
++  elems := {.binaryUnion, .intersection, .difference, .unionSet, .product,
++    .domain, .converse, .compose, .singletonLift}
++  complete := by intro x; cases x <;> simp
+ 
+ abbrev arity : Op → Nat
+   | .binaryUnion | .intersection | .difference | .product | .compose => 2
+@@ -119,28 +124,28 @@
+   cases s with
+   | binaryUnion =>
+     simp only [ruleGraph, rename_holds, graphAssignment_castSucc]
+-    simpa only [normalize_two a] using binaryUnionGraph_class (ha 0) (ha 1) hy
++    simpa only [normalize_two a] using! binaryUnionGraph_class (ha 0) (ha 1) hy
+   | intersection =>
+     simp only [ruleGraph, rename_holds, graphAssignment_castSucc]
+-    simpa only [normalize_two a] using interGraph_class (ha 0) (ha 1) hy
++    simpa only [normalize_two a] using! interGraph_class (ha 0) (ha 1) hy
+   | difference =>
+     simp only [ruleGraph, rename_holds, graphAssignment_castSucc]
+-    simpa only [normalize_two a] using diffGraph_class (ha 0) (ha 1) hy
++    simpa only [normalize_two a] using! diffGraph_class (ha 0) (ha 1) hy
+   | unionSet =>
+     simp only [ruleGraph, rename_holds, graphAssignment_castSucc]
+-    simpa only [normalize_one a] using unionGraph_class (ha 0) hy
++    simpa only [normalize_one a] using! unionGraph_class (ha 0) hy
+   | product =>
+     simp only [ruleGraph, rename_holds, graphAssignment_castSucc]
+-    simpa only [normalize_two a] using productGraph_class (ha 0) (ha 1) hy
++    simpa only [normalize_two a] using! productGraph_class (ha 0) (ha 1) hy
+   | domain =>
+     simp only [ruleGraph, rename_holds, graphAssignment_castSucc]
+-    simpa only [normalize_one a] using domainGraph_class (ha 0) hy
++    simpa only [normalize_one a] using! domainGraph_class (ha 0) hy
+   | converse =>
+     simp only [ruleGraph, rename_holds, graphAssignment_castSucc]
+-    simpa only [normalize_one a] using converseGraph_class (ha 0) hy
++    simpa only [normalize_one a] using! converseGraph_class (ha 0) hy
+   | compose =>
+     simp only [ruleGraph, rename_holds, graphAssignment_castSucc]
+-    simpa only [normalize_two a] using composeGraph_class (ha 0) (ha 1) hy
++    simpa only [normalize_two a] using! composeGraph_class (ha 0) (ha 1) hy
+   | singletonLift =>
+     change ((rename Fin.castSucc singletonLiftGraph).holds QR.zmem Constructible
+         (graphAssignment a y X) ∧
+--- a/ConcreteZF/QRClassLocal.lean
++++ b/ConcreteZF/QRClassLocal.lean
+@@ -34,7 +34,7 @@
+     exact h z (hX _ hv hz) hz
+   · rintro hv z _
+     rw [hv]
+-    exact ZFSet.not_mem_empty z
++    exact ZFSet.notMem_empty z
+ 
+ theorem successorGraph_local {C : ZFSet.{u} → Prop} (hX : ∀ x, C x → ∀ {z}, z ∈ x → C z)
+     {x y : ZFSet.{u}} (hx : C x) (hy : C y) :
+--- a/ConcreteZF/QRLocal.lean
++++ b/ConcreteZF/QRLocal.lean
+@@ -33,7 +33,7 @@
+     exact h z (hX _ hv hz) hz
+   · rintro hv z _
+     rw [hv]
+-    exact ZFSet.not_mem_empty z
++    exact ZFSet.notMem_empty z
+ 
+ theorem successorGraph_local {X : ZFSet.{u}} (hX : X.IsTransitive)
+     {x y : ZFSet.{u}} (hx : x ∈ X) (hy : y ∈ X) :
+--- a/ConcreteZF/QRRank.lean
++++ b/ConcreteZF/QRRank.lean
+@@ -60,7 +60,7 @@
+ 
+ theorem rank_tag1_le (x : ZFSet.{u}) : ZFSet.rank (tag1 x) ≤ succ (ZFSet.rank x) := by
+   rw [tag1, ZFSet.rank_insert, ZFSet.rank_empty]
+-  exact max_le (succ_le_succ (Ordinal.zero_le _)) (rank_tag0_le x)
++  exact max_le (succ_le_succ (bot_le)) (rank_tag0_le x)
+ 
+ /-- Uniform rank bound for actual QR pairs; no closure property is assumed. -/
+ theorem rank_pair_le (a b : ZFSet.{u}) :
+@@ -69,12 +69,12 @@
+   exact max_le_max (rank_image_le_succ tag0 rank_tag0_le a)
+     (rank_image_le_succ tag1 rank_tag1_le b)
+ 
+-theorem pair_rank_lt_of_isLimit {o : Ordinal.{u}} (ho : Ordinal.IsLimit o)
++theorem pair_rank_lt_of_isLimit {o : Ordinal.{u}} (ho : Order.IsSuccLimit o)
+     {a b : ZFSet.{u}} (ha : ZFSet.rank a < o) (hb : ZFSet.rank b < o) :
+     ZFSet.rank (pair a b) < o :=
+   lt_of_le_of_lt (rank_pair_le a b) (max_lt (ho.succ_lt ha) (ho.succ_lt hb))
+ 
+-theorem pair_mem_rankDomain {o : Ordinal.{u}} (ho : Ordinal.IsLimit o)
++theorem pair_mem_rankDomain {o : Ordinal.{u}} (ho : Order.IsSuccLimit o)
+     {a b : ZFSet.{u}} (ha : a ∈ _root_.ConcreteZF.rankDomain o)
+     (hb : b ∈ _root_.ConcreteZF.rankDomain o) :
+     pair a b ∈ _root_.ConcreteZF.rankDomain o := by
+@@ -83,7 +83,7 @@
+     ((_root_.ConcreteZF.mem_rankDomain o a).mp ha)
+     ((_root_.ConcreteZF.mem_rankDomain o b).mp hb)
+ 
+-theorem empty_mem_rankDomain {o : Ordinal.{u}} (ho : Ordinal.IsLimit o) :
++theorem empty_mem_rankDomain {o : Ordinal.{u}} (ho : Order.IsSuccLimit o) :
+     (∅ : ZFSet.{u}) ∈ _root_.ConcreteZF.rankDomain o := by
+   apply (_root_.ConcreteZF.mem_rankDomain o ∅).mpr
+   simpa only [ZFSet.rank_empty] using ho.pos
+--- a/ConcreteZF/QuineRosser.lean
++++ b/ConcreteZF/QuineRosser.lean
+@@ -38,7 +38,7 @@
+ theorem mem_natSet_finite (n : Nat) {x : ZFSet.{u}}
+     (hx : x ∈ natSet n) : Finite x := by
+   induction n with
+-  | zero => exact False.elim (ZFSet.not_mem_empty x hx)
++  | zero => exact False.elim (ZFSet.notMem_empty x hx)
+   | succ n ih =>
+     rcases ZFSet.mem_insert_iff.mp hx with h | h
+     · exact ⟨n, h⟩
+@@ -77,7 +77,7 @@
+   intro h
+   have hx := ZFSet.mem_insert x x
+   rw [h] at hx
+-  exact ZFSet.not_mem_empty x hx
++  exact ZFSet.notMem_empty x hx
+ 
+ theorem successor_injective : Function.Injective (fun x : ZFSet.{u} => insert x x) := by
+   intro a b h
+@@ -352,7 +352,7 @@
+   tag0 := tag0
+   tag1 := tag1
+   ext := fun _ _ h => ZFSet.ext h
+-  not_mem_empty := ZFSet.not_mem_empty
++  not_mem_empty := ZFSet.notMem_empty
+   mem_singleton := fun _ _ => ZFSet.mem_singleton
+   mem_union := fun _ _ => ZFSet.mem_sUnion
+   finite_transitive := finite_transitive
+--- a/ConcreteZF/RankDomainDefinability.lean
++++ b/ConcreteZF/RankDomainDefinability.lean
+@@ -204,8 +204,8 @@
+     (hrec : RecursionUpTo f (ordinalSet α)) :
+     ∀ β ≤ α, ∀ v, qpair (ordinalSet β) v ∈ f → v = rankDomain β := by
+   intro β
+-  induction β using Ordinal.induction with
+-  | h β ih =>
++  induction β using WellFoundedLT.induction with
++  | ind β ih =>
+     intro hβα v hv
+     have hs := hrec (ordinalSet β) v
+       ((under_ordinalSet_iff _ α).mpr ⟨β, hβα, rfl⟩) hv
+--- a/ConcreteZF/RankDomains.lean
++++ b/ConcreteZF/RankDomains.lean
+@@ -22,13 +22,13 @@
+ theorem rankDomain_eq (α : Ordinal.{u}) :
+     rankDomain α = ZFSet.sUnion (ZFSet.range fun β : Set.Iio α =>
+       ZFSet.powerset (rankDomain β.1)) := by
+-  exact WellFounded.fix_eq _ _ α
++  exact WellFounded.fix_eq Ordinal.lt_wf _ α
+ 
+ /-- The recursively constructed domain is exactly the sets of rank below α. -/
+ theorem mem_rankDomain (α : Ordinal.{u}) (x : ZFSet.{u}) :
+     x ∈ rankDomain α ↔ ZFSet.rank x < α := by
+-  induction α using Ordinal.induction generalizing x with
+-  | h α ih =>
++  induction α using WellFoundedLT.induction generalizing x with
++  | ind α ih =>
+     rw [rankDomain_eq]
+     constructor
+     · intro hx
+@@ -65,11 +65,11 @@
+ /-- Every bounded rank segment is small in the same universe as its ordinals. -/
+ instance small_rankSegment (α : Ordinal.{u}) :
+     Small.{u} {x : ZFSet.{u} // ZFSet.rank x < α} := by
+-  let f : {x : ZFSet.{u} // ZFSet.rank x < α} → (rankDomain α).toSet :=
++  let f : {x : ZFSet.{u} // ZFSet.rank x < α} → (rankDomain α) :=
+     fun x => ⟨x.1, (mem_rankDomain α x.1).mpr x.2⟩
+   exact small_of_injective (f := f) (by
+     intro x y h
+     apply Subtype.ext
+-    exact congrArg (fun z : (rankDomain α).toSet => z.1) h)
++    exact congrArg (fun z : (rankDomain α) => z.1) h)
+ 
+ end ConcreteZF
+--- a/ConcreteZF/RankHierarchyBridge.lean
++++ b/ConcreteZF/RankHierarchyBridge.lean
+@@ -20,8 +20,8 @@
+ theorem rankStages_iff_rank (α : Ordinal.{u}) (x : ZFSet.{u}) :
+     RankHierarchy.rankStages setMem (fun a b : Ordinal.{u} => a < b) Ordinal.lt_wf α x ↔
+       ZFSet.rank x < α := by
+-  induction α using Ordinal.induction generalizing x with
+-  | h α ih =>
++  induction α using WellFoundedLT.induction generalizing x with
++  | ind α ih =>
+     rw [RankHierarchy.rankStages_eq]
+     constructor
+     · rintro ⟨β, hβ, hx⟩
+--- a/ConcreteZF/RecursionInClass.lean
++++ b/ConcreteZF/RecursionInClass.lean
+@@ -259,8 +259,8 @@
+     (hrec : d.RecursionUpTo f (ordinalSet α)) :
+     ∀ β ≤ α, ∀ v, C v → QR.pair (ordinalSet β) v ∈ f → v = d.stage β := by
+   intro β
+-  induction β using Ordinal.induction with
+-  | h β ih =>
++  induction β using WellFoundedLT.induction with
++  | ind β ih =>
+     intro hβα v hvC hv
+     have hs := hrec (ordinalSet β) (d.ordinal_mem β) v hvC
+       ((under_ordinalSet_iff _ α).mpr ⟨β, hβα, rfl⟩) hv
+@@ -402,8 +402,8 @@
+ its complete history through that same ordinal, both members of C. -/
+  theorem stage_and_history_mem (α : Ordinal.{u}) :
+     C (d.stage α) ∧ C (d.history α) := by
+-  induction α using Ordinal.induction with
+-  | h α ih =>
++  induction α using WellFoundedLT.induction with
++  | ind α ih =>
+     have hbefore (β : Ordinal.{u}) (hβα : β < α) :
+         ∀ γ ≤ β, C (d.stage γ) := by
+       intro γ hγβ
+--- a/ConcreteZF/Reflection.lean
++++ b/ConcreteZF/Reflection.lean
+@@ -113,10 +113,10 @@
+     α < reflectingOrdinal p α := rankSequence_lt_reflectingOrdinal p α 0
+ 
+ theorem reflectingOrdinal_isLimit {n : Nat} (p : Formula n) (α : Ordinal.{u}) :
+-    (reflectingOrdinal p α).IsLimit := by
+-  rw [Ordinal.isLimit_iff, Order.isSuccPrelimit_iff_succ_lt]
++    Order.IsSuccLimit (reflectingOrdinal p α) := by
++  rw [Ordinal.isSuccLimit_iff, Order.isSuccPrelimit_iff_succ_lt]
+   constructor
+-  · exact ne_of_gt ((Ordinal.zero_le α).trans_lt (lt_reflectingOrdinal p α))
++  · exact ne_of_gt ((bot_le).trans_lt (lt_reflectingOrdinal p α))
+   · intro β hβ
+     obtain ⟨k, hk⟩ := Ordinal.lt_iSup_iff.mp hβ
+     exact (Order.succ_le_iff.mpr hk).trans_lt
+@@ -155,7 +155,7 @@
+ 
+ /-- Genuine rank reflection, with no reflection hypothesis. -/
+ theorem exists_reflecting_limit {n : Nat} (p : Formula n) (α : Ordinal.{u}) :
+-    ∃ θ : Ordinal.{u}, α < θ ∧ θ.IsLimit ∧
++    ∃ θ : Ordinal.{u}, α < θ ∧ Order.IsSuccLimit θ ∧
+       ∀ v : Assignment ZFSet.{u} n,
+         TupleIn (fun x => x ∈ rankDomain θ) v →
+         (p.holds setMem (fun x => x ∈ rankDomain θ) v ↔
+@@ -163,7 +163,7 @@
+   ⟨reflectingOrdinal p α, lt_reflectingOrdinal p α,
+     reflectingOrdinal_isLimit p α, reflects_at_rankDomain p α⟩
+ 
+-abbrev LimitOrdinal := {θ : Ordinal.{u} // θ.IsLimit}
++abbrev LimitOrdinal := {θ : Ordinal.{u} // Order.IsSuccLimit θ}
+ 
+ /-- The ambient-to-local ordinal-definition reflection premise of the
+ operational OD/HOD proof, now discharged for actual ZFSet rank domains. -/
+--- a/ConcreteZF/RelationalOrdinals.lean
++++ b/ConcreteZF/RelationalOrdinals.lean
+@@ -98,8 +98,8 @@
+ bounds; it is not an ordinal-containment assumption. -/
+ theorem ordinalSet_mem_relationalUniverse (α : Ordinal.{u}) :
+     RelationalUniverse (ordinalSet α) := by
+-  induction α using Ordinal.induction with
+-  | h α ih =>
++  induction α using WellFoundedLT.induction with
++  | ind α ih =>
+     obtain ⟨B, hB, hbound⟩ := relationalUniverse_almostUniversal (ordinalSet α) (by
+       intro x hx
+       obtain ⟨β, hβα, rfl⟩ := (mem_ordinalSet x α).mp hx
+--- a/ConcreteZF/RelationalReflection.lean
++++ b/ConcreteZF/RelationalReflection.lean
+@@ -107,7 +107,7 @@
+     (hx : StagePred α x) : RelationalUniverse x := ⟨α, hx⟩
+ 
+ abbrev StageAssignment (α : Ordinal.{u}) (n : Nat) :=
+-  Fin n → (R qrOps α).toSet
++  Fin n → (R qrOps α)
+ 
+ abbrev WitnessIndex {n : Nat} (p : Formula (n + 1)) (α : Ordinal.{u}) :=
+   {a : StageAssignment α n // ∃ x : ZFSet.{u}, RelationalUniverse x ∧
+@@ -194,10 +194,10 @@
+     α < reflectingOrdinal p α := stageSequence_lt p α 0
+ 
+ theorem reflectingOrdinal_isLimit {n : Nat} (p : Formula n) (α : Ordinal.{u}) :
+-    (reflectingOrdinal p α).IsLimit := by
+-  rw [Ordinal.isLimit_iff, Order.isSuccPrelimit_iff_succ_lt]
++    Order.IsSuccLimit (reflectingOrdinal p α) := by
++  rw [Ordinal.isSuccLimit_iff, Order.isSuccPrelimit_iff_succ_lt]
+   constructor
+-  · exact ne_of_gt ((Ordinal.zero_le α).trans_lt (lt_reflectingOrdinal p α))
++  · exact ne_of_gt ((bot_le).trans_lt (lt_reflectingOrdinal p α))
+   · intro β hβ
+     obtain ⟨k, hk⟩ := Ordinal.lt_iSup_iff.mp hβ
+     exact (Order.succ_le_iff.mpr hk).trans_lt (stageSequence_lt p α k)
+@@ -231,7 +231,7 @@
+ /-- Every finite formula about the actual relational universe reflects to
+ arbitrarily high nonzero limit stages of its actual hierarchy. -/
+ theorem exists_reflecting_limit {n : Nat} (p : Formula n) (α : Ordinal.{u}) :
+-    ∃ θ : Ordinal.{u}, α < θ ∧ θ.IsLimit ∧
++    ∃ θ : Ordinal.{u}, α < θ ∧ Order.IsSuccLimit θ ∧
+       ∀ a : Assignment ZFSet.{u} n, TupleIn (fun x => x ∈ R qrOps θ) a →
+         (p.holds zmem (fun x => x ∈ R qrOps θ) a ↔
+           p.holds zmem RelationalUniverse a) :=
+@@ -240,7 +240,7 @@
+ 
+ /-! ## Limit-stage coding and local formula Separation -/
+ 
+-theorem pair_mem_limit_stage {θ : Ordinal.{u}} (hθ : θ.IsLimit)
++theorem pair_mem_limit_stage {θ : Ordinal.{u}} (hθ : Order.IsSuccLimit θ)
+     {a b : ZFSet.{u}} (ha : a ∈ R qrOps θ) (hb : b ∈ R qrOps θ) :
+     QR.pair a b ∈ R qrOps θ := by
+   obtain ⟨α, hα, haα⟩ := (mem_R_limit qrOps θ hθ a).mp ha
+@@ -251,7 +251,7 @@
+     step_contains_pair qrHierarchy (max α β) ha' hb'
+   exact R_monotone qrOps rfl _ θ (hθ.succ_lt (max_lt hα hβ)).le _ hp
+ 
+-theorem empty_mem_limit_stage {θ : Ordinal.{u}} (hθ : θ.IsLimit) :
++theorem empty_mem_limit_stage {θ : Ordinal.{u}} (hθ : Order.IsSuccLimit θ) :
+     (∅ : ZFSet.{u}) ∈ R qrOps θ := by
+   have he : (∅ : ZFSet.{u}) ∈ R qrOps (Order.succ 0) :=
+     (qrHierarchy.stage_succ 0 ∅).mpr RelGenerated.empty
+--- a/ConcreteZF/RelationalReplacement.lean
++++ b/ConcreteZF/RelationalReplacement.lean
+@@ -96,7 +96,7 @@
+     ∃ B : ZFSet.{u}, RelationalUniverse B ∧ ∀ y,
+       y ∈ B ↔ RelationalUniverse y ∧
+         ∃ x, x ∈ A ∧ p.holds zmem RelationalUniverse (extend y (extend x params)) := by
+-  choose f hfC hfp using fun x : A.toSet => htotal x.1 x.2
++  choose f hfC hfp using fun x : A => htotal x.1 x.2
+   let T : ZFSet.{u} := ZFSet.range f
+   have hTC : ∀ y, y ∈ T → RelationalUniverse y := by
+     intro y hy
+--- a/ConcreteZF/RelationalZF.lean
++++ b/ConcreteZF/RelationalZF.lean
+@@ -31,7 +31,7 @@
+     (∀ z, C z → (z ∈ a ↔ z ∈ b)) → a = b
+   empty : C ∅
+   pairing : ∀ a b, C a → C b → C ({a, b} : ZFSet)
+-  unionSet : ∀ a, C a → C (⋃₀ a)
++  unionSet : ∀ a, C a → C (ZFSet.sUnion a)
+   powerSet : ∀ a, C a → C (ZFSet.sep C (ZFSet.powerset a))
+   infinity : ∃ I : ZFSet.{u}, C I ∧ (∅ : ZFSet) ∈ I ∧
+     ∀ x, x ∈ I → insert x x ∈ I
+--- a/ConcreteZF/SetOperations.lean
++++ b/ConcreteZF/SetOperations.lean
+@@ -1,5 +1,5 @@
+ import Mathlib.SetTheory.ZFC.Basic
+-import Mathlib.Tactic
++import Mathlib.Tactic.Tauto
+ import OperationalUniverses.StageClosure
+ import OperationalUniverses.BinaryODBridge
+ import OperationalUniverses.GodelBasis
+@@ -46,7 +46,7 @@
+   ⟨c.injective, by rintro ⟨rfl, rfl⟩; rfl⟩
+ 
+ def product (A B : ZFSet.{u}) : ZFSet.{u} :=
+-  ZFSet.range (fun p : A.toSet × B.toSet => c.pair p.1.val p.2.val)
++  ZFSet.range (fun p : A × B => c.pair p.1.val p.2.val)
+ 
+ theorem mem_product (z A B : ZFSet.{u}) :
+     z ∈ c.product A B ↔ ∃ a b, a ∈ A ∧ b ∈ B ∧ z = c.pair a b := by
+@@ -101,7 +101,7 @@
+     exact ⟨b, a, h, rfl⟩
+ 
+ def compose (R S : ZFSet.{u}) : ZFSet.{u} :=
+-  ZFSet.range (fun p : {p : R.toSet × S.toSet // c.snd p.1.val = c.fst p.2.val} =>
++  ZFSet.range (fun p : {p : R × S // c.snd p.1.val = c.fst p.2.val} =>
+     c.pair (c.fst p.val.1.val) (c.snd p.val.2.val))
+ 
+ theorem mem_compose (z R S : ZFSet.{u}) :
+@@ -240,12 +240,12 @@
+   prod_singletons := c.product_singletons
+ 
+ theorem supportLaws : HierarchyTransitivity.SupportLaws c.ops where
+-  empty_support := fun h => ZFSet.not_mem_empty _ h
++  empty_support := fun h => ZFSet.notMem_empty _ h
+   singleton_support := ZFSet.mem_singleton.mp
+   unionSet_support := ZFSet.mem_sUnion.mp
+   binaryUnion_support := ZFSet.mem_union.mp
+   intersection_support := fun h => (ZFSet.mem_inter.mp h).1
+-  difference_support := fun h => (ZFSet.mem_diff.mp h).1
++  difference_support := fun h => (ZFSet.mem_sdiff.mp h).1
+   product_support := (c.mem_product _ _ _).mp
+   domain_mem := c.mem_domain _ _
+   converse_support := (c.mem_converse _ _).mp
+@@ -265,7 +265,7 @@
+ theorem exactLaws : GodelBasis.ExactLaws c.ops where
+   binaryUnion_mem := fun _ _ _ => ZFSet.mem_union
+   intersection_mem := fun _ _ _ => ZFSet.mem_inter
+-  difference_mem := fun _ _ _ => ZFSet.mem_diff
++  difference_mem := fun _ _ _ => ZFSet.mem_sdiff
+   product_mem := c.mem_product
+   membershipRel_mem := c.pair_mem_membershipRel
+   proj1_mem := c.pair_mem_proj1
+@@ -290,7 +290,7 @@
+   difference_elements := by
+     intro a b
+     funext z
+-    exact propext ZFSet.mem_diff
++    exact propext ZFSet.mem_sdiff
+   product_elements := by
+     intro A B
+     funext z
+--- a/ConcreteZF/UnionRecurrences.lean
++++ b/ConcreteZF/UnionRecurrences.lean
+@@ -21,19 +21,20 @@
+   | zero =>
+     constructor
+     · intro hz
+-      exact False.elim (ZFSet.not_mem_empty z (Constructibility.L_zero ▸ hz))
++      exact False.elim (ZFSet.notMem_empty z (Constructibility.L_zero ▸ hz))
+     · rintro ⟨β, hβ, _⟩
+-      exact False.elim ((not_lt_of_ge (Ordinal.zero_le β)) hβ)
+-  | succ α _ =>
++      exact False.elim ((not_lt_of_ge (bot_le)) hβ)
++  | add_one α _ =>
+     constructor
+     · intro hz
++      change z ∈ Constructibility.L (Order.succ α) at hz
+       exact ⟨α, Order.lt_succ α, by simpa only [Constructibility.L_succ] using hz⟩
+     · rintro ⟨β, hβ, hz⟩
+       have hβ' : Order.succ β ≤ Order.succ α := Order.succ_le_succ
+         (Order.lt_succ_iff.mp hβ)
+       exact Constructibility.L_monotone _ _ hβ'
+         (by simpa only [Constructibility.L_succ] using hz)
+-  | isLimit α hα _ =>
++  | limit α hα _ =>
+     constructor
+     · intro hz
+       obtain ⟨β, hβ, hzβ⟩ := (Constructibility.mem_L_limit α hα z).mp hz
+@@ -50,18 +51,19 @@
+   | zero =>
+     constructor
+     · intro hz
+-      exact False.elim (ZFSet.not_mem_empty z (R_zero ops ▸ hz))
++      exact False.elim (ZFSet.notMem_empty z (R_zero ops ▸ hz))
+     · rintro ⟨β, hβ, _⟩
+-      exact False.elim ((not_lt_of_ge (Ordinal.zero_le β)) hβ)
+-  | succ α _ =>
++      exact False.elim ((not_lt_of_ge (bot_le)) hβ)
++  | add_one α _ =>
+     constructor
+     · intro hz
++      change z ∈ R ops (Order.succ α) at hz
+       exact ⟨α, Order.lt_succ α, by simpa only [R_succ] using hz⟩
+     · rintro ⟨β, hβ, hz⟩
+       have hβ' : Order.succ β ≤ Order.succ α := Order.succ_le_succ
+         (Order.lt_succ_iff.mp hβ)
+       exact R_monotone ops hmem _ _ hβ' z (by simpa only [R_succ] using hz)
+-  | isLimit α hα _ =>
++  | limit α hα _ =>
+     constructor
+     · intro hz
+       obtain ⟨β, hβ, hzβ⟩ := (mem_R_limit ops α hα z).mp hz
+--- a/OperationalUniverses/BinaryLowering.lean
++++ b/OperationalUniverses/BinaryLowering.lean
+@@ -424,7 +424,7 @@
+   | zero => exact hdset
+   | succ n ih =>
+     have h := hC.product_mem (hv 0) (ih (tail v) (fun i => hv i.succ))
+-    simpa only [product_ones] using h
++    simpa only [product_ones] using! h
+ 
+ def binarySection {U : Type u} (pair : U → U → U) (d : U)
+     (X A : Pred U) {n : Nat} (params : Assignment U n) : Pred U :=
+--- a/OperationalUniverses/GodelBasis.lean
++++ b/OperationalUniverses/GodelBasis.lean
+@@ -81,7 +81,7 @@
+     Relational.Supported ops.pair (fun a => ops.mem a X) (rel ops S) := by
+   intro t c htc
+   have htriple : ops.mem (ops.pair (ops.pair (e.fst t) (e.snd t)) c) S := by
+-    simpa only [e.pair_fst_snd t] using htc
++    simpa only [e.pair_fst_snd t] using! htc
+   obtain ⟨ha, hb, hc⟩ := coordinateSupport_contains e laws ex htriple
+   exact ⟨e.fst t, e.snd t, hsub _ ha, hsub _ hb, hsub _ hc,
+     (e.pair_fst_snd t).symm⟩
+--- a/OperationalUniverses/OrdinalDefinability.lean
++++ b/OperationalUniverses/OrdinalDefinability.lean
+@@ -165,7 +165,7 @@
+     singleton realize i x hlocal
+   refine ⟨i, ?_⟩
+   have hu := unionClosed i (singleton x) hs
+-  simpa only [unionSingleton x] using hu
++  simpa only [unionSingleton x] using! hu
+ 
+ end Completeness
+ 
+--- a/OperationalUniverses/SetOperationDefinability.lean
++++ b/OperationalUniverses/SetOperationDefinability.lean
+@@ -156,7 +156,7 @@
+     FirstOrderDefinable ops.mem (fun a : Assignment U 1 => ops.unionSet (a 0)) := by
+   apply definable_of_membership sem _ unionBody
+   intro a z
+-  simpa only [unionBody, Formula.holds, true_and] using (hunion (a 0) z).symm
++  simpa only [unionBody, Formula.holds, true_and] using! (hunion (a 0) z).symm
+ 
+ /-! ## Membership formulas using the pair graph -/
+ 

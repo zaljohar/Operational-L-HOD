@@ -1,0 +1,799 @@
+'OperationalUniverses.generated_le' does not depend on any axioms
+'OperationalUniverses.Relational.encoded_swap23_eq' depends on axioms: [propext, Quot.sound]
+'OperationalUniverses.Relational.encoded_swap12_eq' depends on axioms: [propext, Quot.sound]
+'OperationalUniverses.StageClosure.relGenerated_le' does not depend on any axioms
+'OperationalUniverses.StageClosure.seed_element' does not depend on any axioms
+'OperationalUniverses.StageClosure.base_set' does not depend on any axioms
+'OperationalUniverses.QuineRosser.pair_hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalUniverses.HierarchyTransitivity.global_transitive' does not depend on any axioms
+'OperationalUniverses.QRCodedHierarchy.global_transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalUniverses.FormulaCompiler.compile_correct' depends on axioms: [propext]
+'OperationalUniverses.FormulaCompiler.ordinal_formula_name_iff_relational_name' depends on axioms: [propext, Quot.sound]
+'OperationalUniverses.BinaryLowering.coord_mem' depends on axioms: [propext, Quot.sound]
+'OperationalUniverses.BinaryLowering.lower_correct' depends on axioms: [propext, Quot.sound]
+'OperationalUniverses.BinaryLowering.lower_mem' depends on axioms: [propext, Quot.sound]
+'OperationalUniverses.BinaryLowering.binarySection_correct' depends on axioms: [propext, Quot.sound]
+'OperationalUniverses.BinaryLowering.binary_unique_singleton_mem' depends on axioms: [propext, Quot.sound]
+'OperationalUniverses.BinaryODBridge.unique_formula_singleton' depends on axioms: [propext, Quot.sound]
+'OperationalUniverses.BinaryODBridge.realizesCompiledSingletons_of_binaryOperations' depends on axioms: [propext,
+ Quot.sound]
+'OperationalUniverses.RelationalSignature.local_subset_original' depends on axioms: [propext]
+'OperationalUniverses.ActualNaming.naming_realizes_compiled' depends on axioms: [propext, Quot.sound]
+'OperationalUniverses.ActualNaming.namingOD_eq_semanticOD' depends on axioms: [propext, Quot.sound]
+'OperationalUniverses.ActualNaming.namingHOD_eq_semanticHOD' depends on axioms: [propext, Quot.sound]
+'OperationalUniverses.DefinableClosure.semanticOD_definable_function' depends on axioms: [propext, Quot.sound]
+'OperationalUniverses.DefinableClosure.signature_operationSound' depends on axioms: [propext, Quot.sound]
+'OperationalUniverses.DefinableNaming.definableNamingHOD_eq_semanticHOD' depends on axioms: [propext, Quot.sound]
+'OperationalUniverses.SetOperationDefinability.seedGraphs_of_semantics' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalUniverses.SetOperationDefinability.operationGraphs_of_semantics' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalUniverses.SetGraphNaming.setGraphNamingHOD_eq_semanticHOD' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalUniverses.SetGraphNaming.setGraphNamingStages_exhaust_semanticHOD' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalUniverses.GodelBasis.global_godel_closed' depends on axioms: [propext, Quot.sound]
+'OperationalUniverses.Hereditary.greatest_transitive_subclass' does not depend on any axioms
+'OperationalUniverses.RankHierarchy.namedStages_iff_rank_and_her' does not depend on any axioms
+'OperationalUniverses.LComparison.global_eq_constructible_of_bridges' depends on axioms: [propext, Quot.sound]
+'OperationalUniverses.LComparison.qr_global_eq_constructible_of_bridges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalUniverses.LComparison.jech_qr_global_eq_constructible_of_bridges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalUniverses.OrdinalDefinability.operationalOD_eq_semanticOD' depends on axioms: [propext, Quot.sound]
+'OperationalUniverses.OrdinalDefinability.operationalHOD_eq_semanticHOD' depends on axioms: [propext, Quot.sound]
+'OperationalUniverses.OrdinalDefinability.namedStages_exhaust_semanticHOD' depends on axioms: [propext, Quot.sound]
+@OperationalUniverses.LComparison.global_eq_constructible_of_bridges : ∀ {U : Type u_1} {I : Type u_2}
+  {ops : OperationalUniverses.StageClosure.SetOps U} (H : OperationalUniverses.StageClosure.SuccessorHierarchy ops I)
+  (B : OperationalUniverses.LComparison.InnerModelFacts ops),
+  OperationalUniverses.LComparison.StageBounded H →
+    OperationalUniverses.Hereditary.TransitiveClass ops.mem (OperationalUniverses.StageClosure.Global H) →
+      OperationalUniverses.GodelBasis.Closed ops (OperationalUniverses.StageClosure.Global H) →
+        (∀ (i : I), B.constructible (H.stage i)) → OperationalUniverses.StageClosure.Global H = B.constructible
+@OperationalUniverses.BinaryLowering.binary_unique_singleton_mem : ∀ {U : Type u_1} {pair : U → U → U},
+  OperationalUniverses.Relational.PairInjective pair →
+    ∀ (mem : U → U → Prop) {d : U} {X : OperationalUniverses.Relational.Pred U}
+      {C : OperationalUniverses.Relational.Pred U → Prop},
+      OperationalUniverses.BinaryLowering.Closed pair C →
+        C X →
+          C (OperationalUniverses.BinaryLowering.one d) →
+            X d →
+              (∀ {a b : U}, X a → X b → X (pair a b)) →
+                C (OperationalUniverses.Relational.encodeRel pair (OperationalUniverses.Relational.fstProj pair X)) →
+                  C (OperationalUniverses.Relational.encodeRel pair (OperationalUniverses.Relational.sndProj pair X)) →
+                    C
+                        (OperationalUniverses.Relational.encodeRel pair
+                          (OperationalUniverses.BinaryLowering.ambientMembership mem X)) →
+                      ∀ {n : ℕ} (p : OperationalUniverses.FormulaCompiler.Formula (n + 1))
+                        (params : OperationalUniverses.FormulaCompiler.Assignment U n),
+                        OperationalUniverses.FormulaCompiler.TupleIn X params →
+                          (∀ (i : Fin n), C (OperationalUniverses.BinaryLowering.one (params i))) →
+                            ∀ (a : U),
+                              X a →
+                                OperationalUniverses.FormulaCompiler.Formula.holds mem X p
+                                    (OperationalUniverses.FormulaCompiler.extend a params) →
+                                  (∀ (x : U),
+                                      X x →
+                                        OperationalUniverses.FormulaCompiler.Formula.holds mem X p
+                                            (OperationalUniverses.FormulaCompiler.extend x params) →
+                                          x = a) →
+                                    C (OperationalUniverses.BinaryLowering.one a)
+@OperationalUniverses.BinaryODBridge.realizesCompiledSingletons_of_binaryOperations : ∀ {U : Type u_1} {I : Type u_2}
+  {ops : OperationalUniverses.StageClosure.SetOps U},
+  OperationalUniverses.BinaryODBridge.FaithfulSetSemantics ops →
+    ∀ (isOrdinal : OperationalUniverses.ClassOf U) (domains : I → OperationalUniverses.ClassOf U) (bases marker : I → U)
+      (sig : OperationalUniverses.Signature U) (seed : I → OperationalUniverses.ClassOf U),
+      (∀ (i : I), domains i = OperationalUniverses.BinaryODBridge.elements ops (bases i)) →
+        (∀ (i : I),
+            OperationalUniverses.BinaryODBridge.BinaryObjectClosed ops (OperationalUniverses.Generated sig (seed i))) →
+          (∀ (i : I), OperationalUniverses.Generated sig (seed i) (bases i)) →
+            (∀ (i : I), OperationalUniverses.Generated sig (seed i) (ops.singleton (marker i))) →
+              (∀ (i : I), ops.mem (marker i) (bases i)) →
+                (∀ (i : I) {a b : U}, ops.mem a (bases i) → ops.mem b (bases i) → ops.mem (ops.pair a b) (bases i)) →
+                  (∀ (i : I), OperationalUniverses.Generated sig (seed i) (ops.proj1 (bases i))) →
+                    (∀ (i : I), OperationalUniverses.Generated sig (seed i) (ops.proj2 (bases i))) →
+                      (∀ (i : I), OperationalUniverses.Generated sig (seed i) (ops.membershipRel (bases i))) →
+                        (∀ (i : I) (x : U),
+                            isOrdinal x → domains i x → OperationalUniverses.Generated sig (seed i) (ops.singleton x)) →
+                          OperationalUniverses.OrdinalDefinability.RealizesCompiledSingletons ops.mem isOrdinal domains
+                            sig seed ops.singleton
+@OperationalUniverses.ActualNaming.namingHOD_eq_semanticHOD : ∀ {U : Type u_1} {I : Type u_2}
+  {ops : OperationalUniverses.StageClosure.SetOps U},
+  OperationalUniverses.BinaryODBridge.FaithfulSetSemantics ops →
+    ∀ (isOrdinal : OperationalUniverses.ClassOf U) (bases marker : I → U),
+      (∀ (i : I), isOrdinal (marker i)) →
+        (∀ (i : I), ops.mem (marker i) (bases i)) →
+          (∀ (i : I) {a b : U}, ops.mem a (bases i) → ops.mem b (bases i) → ops.mem (ops.pair a b) (bases i)) →
+            (OperationalUniverses.OrdinalDefinability.ReflectsOrdinalDefinitions ops.mem isOrdinal fun i =>
+                OperationalUniverses.BinaryODBridge.elements ops (bases i)) →
+              (∀ (i : I) (x : U),
+                  OperationalUniverses.RelationalSignature.Seed ops isOrdinal (bases i) x →
+                    OperationalUniverses.OrdinalDefinability.SemanticOD ops.mem isOrdinal x) →
+                OperationalUniverses.Closed (OperationalUniverses.RelationalSignature.signature ops)
+                    (OperationalUniverses.OrdinalDefinability.SemanticOD ops.mem isOrdinal) →
+                  (OperationalUniverses.OrdinalDefinability.OperationalHOD ops.mem
+                      (OperationalUniverses.RelationalSignature.signature ops) fun i =>
+                      OperationalUniverses.RelationalSignature.Seed ops isOrdinal (bases i)) =
+                    OperationalUniverses.OrdinalDefinability.SemanticHOD ops.mem isOrdinal
+@OperationalUniverses.DefinableNaming.definableNamingHOD_eq_semanticHOD : ∀ {U : Type u_1} {I : Type u_2}
+  {ops : OperationalUniverses.StageClosure.SetOps U},
+  OperationalUniverses.BinaryODBridge.FaithfulSetSemantics ops →
+    ∀ (isOrdinal : OperationalUniverses.ClassOf U) (domainGenerator : U → U) (indices marker : I → U),
+      (∀ (i : I), isOrdinal (indices i)) →
+        (OperationalUniverses.DefinableClosure.FirstOrderDefinable ops.mem fun a => domainGenerator (a 0)) →
+          OperationalUniverses.DefinableNaming.SeedGraphs ops →
+            OperationalUniverses.DefinableNaming.OperationGraphs ops →
+              (∀ (i : I), isOrdinal (marker i)) →
+                (∀ (i : I), ops.mem (marker i) (domainGenerator (indices i))) →
+                  (∀ (i : I) {a b : U},
+                      ops.mem a (domainGenerator (indices i)) →
+                        ops.mem b (domainGenerator (indices i)) →
+                          ops.mem (ops.pair a b) (domainGenerator (indices i))) →
+                    (OperationalUniverses.OrdinalDefinability.ReflectsOrdinalDefinitions ops.mem isOrdinal fun i =>
+                        OperationalUniverses.BinaryODBridge.elements ops (domainGenerator (indices i))) →
+                      (OperationalUniverses.OrdinalDefinability.OperationalHOD ops.mem
+                          (OperationalUniverses.RelationalSignature.signature ops) fun i =>
+                          OperationalUniverses.RelationalSignature.Seed ops isOrdinal (domainGenerator (indices i))) =
+                        OperationalUniverses.OrdinalDefinability.SemanticHOD ops.mem isOrdinal
+@OperationalUniverses.SetGraphNaming.setGraphNamingHOD_eq_semanticHOD : ∀ {U : Type u_1} {I : Type u_2}
+  {ops : OperationalUniverses.StageClosure.SetOps U},
+  OperationalUniverses.BinaryODBridge.FaithfulSetSemantics ops →
+    (∀ (z : U), ¬ops.mem z ops.empty) →
+      (∀ (A z : U), ops.mem z (ops.unionSet A) ↔ ∃ y, ops.mem y A ∧ ops.mem z y) →
+        (OperationalUniverses.DefinableClosure.FirstOrderDefinable ops.mem fun a => ops.pair (a 0) (a 1)) →
+          ∀ (isOrdinal : OperationalUniverses.ClassOf U) (domainGenerator : U → U) (indices marker : I → U),
+            (∀ (i : I), isOrdinal (indices i)) →
+              (OperationalUniverses.DefinableClosure.FirstOrderDefinable ops.mem fun a => domainGenerator (a 0)) →
+                (∀ (i : I), isOrdinal (marker i)) →
+                  (∀ (i : I), ops.mem (marker i) (domainGenerator (indices i))) →
+                    (∀ (i : I) {a b : U},
+                        ops.mem a (domainGenerator (indices i)) →
+                          ops.mem b (domainGenerator (indices i)) →
+                            ops.mem (ops.pair a b) (domainGenerator (indices i))) →
+                      (OperationalUniverses.OrdinalDefinability.ReflectsOrdinalDefinitions ops.mem isOrdinal fun i =>
+                          OperationalUniverses.BinaryODBridge.elements ops (domainGenerator (indices i))) →
+                        (OperationalUniverses.OrdinalDefinability.OperationalHOD ops.mem
+                            (OperationalUniverses.RelationalSignature.signature ops) fun i =>
+                            OperationalUniverses.RelationalSignature.Seed ops isOrdinal (domainGenerator (indices i))) =
+                          OperationalUniverses.OrdinalDefinability.SemanticHOD ops.mem isOrdinal
+@OperationalUniverses.SetGraphNaming.setGraphNamingStages_exhaust_semanticHOD : ∀ {U : Type u_1} {I : Type u_2}
+  {ops : OperationalUniverses.StageClosure.SetOps U},
+  OperationalUniverses.BinaryODBridge.FaithfulSetSemantics ops →
+    (∀ (z : U), ¬ops.mem z ops.empty) →
+      (∀ (A z : U), ops.mem z (ops.unionSet A) ↔ ∃ y, ops.mem y A ∧ ops.mem z y) →
+        (OperationalUniverses.DefinableClosure.FirstOrderDefinable ops.mem fun a => ops.pair (a 0) (a 1)) →
+          ∀ (isOrdinal : OperationalUniverses.ClassOf U) (domainGenerator : U → U) (indices marker : I → U),
+            (∀ (i : I), isOrdinal (indices i)) →
+              (OperationalUniverses.DefinableClosure.FirstOrderDefinable ops.mem fun a => domainGenerator (a 0)) →
+                (∀ (i : I), isOrdinal (marker i)) →
+                  (∀ (i : I), ops.mem (marker i) (domainGenerator (indices i))) →
+                    (∀ (i : I) {a b : U},
+                        ops.mem a (domainGenerator (indices i)) →
+                          ops.mem b (domainGenerator (indices i)) →
+                            ops.mem (ops.pair a b) (domainGenerator (indices i))) →
+                      (OperationalUniverses.OrdinalDefinability.ReflectsOrdinalDefinitions ops.mem isOrdinal fun i =>
+                          OperationalUniverses.BinaryODBridge.elements ops (domainGenerator (indices i))) →
+                        ∀ {J : Type u_3} (lt : J → J → Prop) (wf : WellFounded lt),
+                          (∀ (x : U), ∃ a, OperationalUniverses.RankHierarchy.rankStages ops.mem lt wf a x) →
+                            OperationalUniverses.Hereditary.StageUnion
+                                (OperationalUniverses.RankHierarchy.namedStages ops.mem lt wf
+                                  (OperationalUniverses.OrdinalDefinability.OperationalOD
+                                    (OperationalUniverses.RelationalSignature.signature ops) fun i =>
+                                    OperationalUniverses.RelationalSignature.Seed ops isOrdinal
+                                      (domainGenerator (indices i)))) =
+                              OperationalUniverses.OrdinalDefinability.SemanticHOD ops.mem isOrdinal
+@OperationalUniverses.LComparison.jech_qr_global_eq_constructible_of_bridges : ∀ {U : Type u_1} {I : Type u_2}
+  {ops : OperationalUniverses.StageClosure.SetOps U} (e : OperationalUniverses.QRCodedHierarchy.QRExtras ops),
+  OperationalUniverses.HierarchyTransitivity.SupportLaws ops →
+    OperationalUniverses.GodelBasis.ExactLaws ops →
+      ∀ (H : OperationalUniverses.StageClosure.SuccessorHierarchy ops I),
+        Nonempty I →
+          OperationalUniverses.StageClosure.Directed H →
+            (∀ (x : U), e.finite x → OperationalUniverses.StageClosure.Global H x) →
+              ∀ (lt : I → I → Prop),
+                WellFounded lt →
+                  OperationalUniverses.HierarchyTransitivity.EarlierOrigins H lt →
+                    ∀ (B : OperationalUniverses.LComparison.InnerModelFacts ops),
+                      OperationalUniverses.LComparison.StageBounded H →
+                        (∀ (i : I), B.constructible (H.stage i)) →
+                          OperationalUniverses.StageClosure.Global H = B.constructible
+@OperationalUniverses.LComparison.qr_global_eq_constructible_of_bridges : ∀ {U : Type u_1} {I : Type u_2}
+  {ops : OperationalUniverses.StageClosure.SetOps U} (e : OperationalUniverses.QRCodedHierarchy.QRExtras ops),
+  OperationalUniverses.HierarchyTransitivity.SupportLaws ops →
+    ∀ (H : OperationalUniverses.StageClosure.SuccessorHierarchy ops I),
+      Nonempty I →
+        OperationalUniverses.StageClosure.Directed H →
+          (∀ (x : U), e.finite x → OperationalUniverses.StageClosure.Global H x) →
+            ∀ (lt : I → I → Prop),
+              WellFounded lt →
+                OperationalUniverses.HierarchyTransitivity.EarlierOrigins H lt →
+                  ∀ (B : OperationalUniverses.LComparison.InnerModelFacts ops),
+                    OperationalUniverses.LComparison.StageBounded H →
+                      OperationalUniverses.GodelBasis.Closed ops (OperationalUniverses.StageClosure.Global H) →
+                        (∀ (i : I), B.constructible (H.stage i)) →
+                          OperationalUniverses.StageClosure.Global H = B.constructible
+@OperationalUniverses.OrdinalDefinability.operationalOD_eq_semanticOD : ∀ {U : Type u_1} {I : Type u_2}
+  (mem : U → U → Prop) (isOrdinal : U → Prop) (domains : I → OperationalUniverses.ClassOf U)
+  (sig : OperationalUniverses.Signature U) (seed : I → OperationalUniverses.ClassOf U) (singleton setUnion : U → U),
+  (∀ (i : I) (x : U), seed i x → OperationalUniverses.OrdinalDefinability.SemanticOD mem isOrdinal x) →
+    OperationalUniverses.Closed sig (OperationalUniverses.OrdinalDefinability.SemanticOD mem isOrdinal) →
+      OperationalUniverses.OrdinalDefinability.ReflectsOrdinalDefinitions mem isOrdinal domains →
+        OperationalUniverses.OrdinalDefinability.RealizesCompiledSingletons mem isOrdinal domains sig seed singleton →
+          OperationalUniverses.OrdinalDefinability.GeneratedUnionClosed sig seed setUnion →
+            (∀ (x : U), setUnion (singleton x) = x) →
+              OperationalUniverses.OrdinalDefinability.OperationalOD sig seed =
+                OperationalUniverses.OrdinalDefinability.SemanticOD mem isOrdinal
+@OperationalUniverses.OrdinalDefinability.operationalHOD_eq_semanticHOD : ∀ {U : Type u_1} {I : Type u_2}
+  (mem : U → U → Prop) (isOrdinal : U → Prop) (domains : I → OperationalUniverses.ClassOf U)
+  (sig : OperationalUniverses.Signature U) (seed : I → OperationalUniverses.ClassOf U) (singleton setUnion : U → U),
+  (∀ (i : I) (x : U), seed i x → OperationalUniverses.OrdinalDefinability.SemanticOD mem isOrdinal x) →
+    OperationalUniverses.Closed sig (OperationalUniverses.OrdinalDefinability.SemanticOD mem isOrdinal) →
+      OperationalUniverses.OrdinalDefinability.ReflectsOrdinalDefinitions mem isOrdinal domains →
+        OperationalUniverses.OrdinalDefinability.RealizesCompiledSingletons mem isOrdinal domains sig seed singleton →
+          OperationalUniverses.OrdinalDefinability.GeneratedUnionClosed sig seed setUnion →
+            (∀ (x : U), setUnion (singleton x) = x) →
+              OperationalUniverses.OrdinalDefinability.OperationalHOD mem sig seed =
+                OperationalUniverses.OrdinalDefinability.SemanticHOD mem isOrdinal
+@OperationalUniverses.OrdinalDefinability.namedStages_exhaust_semanticHOD : ∀ {U : Type u_1} {I : Type u_2}
+  (mem : U → U → Prop) (isOrdinal : U → Prop) (domains : I → OperationalUniverses.ClassOf U)
+  (sig : OperationalUniverses.Signature U) (seed : I → OperationalUniverses.ClassOf U) (singleton setUnion : U → U),
+  (∀ (i : I) (x : U), seed i x → OperationalUniverses.OrdinalDefinability.SemanticOD mem isOrdinal x) →
+    OperationalUniverses.Closed sig (OperationalUniverses.OrdinalDefinability.SemanticOD mem isOrdinal) →
+      OperationalUniverses.OrdinalDefinability.ReflectsOrdinalDefinitions mem isOrdinal domains →
+        OperationalUniverses.OrdinalDefinability.RealizesCompiledSingletons mem isOrdinal domains sig seed singleton →
+          OperationalUniverses.OrdinalDefinability.GeneratedUnionClosed sig seed setUnion →
+            (∀ (x : U), setUnion (singleton x) = x) →
+              ∀ {J : Type u_4} (lt : J → J → Prop) (wf : WellFounded lt),
+                (∀ (x : U), ∃ a, OperationalUniverses.RankHierarchy.rankStages mem lt wf a x) →
+                  OperationalUniverses.Hereditary.StageUnion
+                      (OperationalUniverses.RankHierarchy.namedStages mem lt wf
+                        (OperationalUniverses.OrdinalDefinability.OperationalOD sig seed)) =
+                    OperationalUniverses.OrdinalDefinability.SemanticHOD mem isOrdinal
+structure OperationalUniverses.LComparison.InnerModelFacts.{u} {U : Type u}
+  (ops : OperationalUniverses.StageClosure.SetOps U) : Type u
+number of parameters: 2
+fields:
+  OperationalUniverses.LComparison.InnerModelFacts.constructible : U → Prop
+  OperationalUniverses.LComparison.InnerModelFacts.isInnerModel : (U → Prop) → Prop
+  OperationalUniverses.LComparison.InnerModelFacts.constructible_transitive : OperationalUniverses.Hereditary.TransitiveClass
+      ops.mem self.constructible
+  OperationalUniverses.LComparison.InnerModelFacts.criterion : ∀ (C : OperationalUniverses.Hereditary.Pred U),
+      OperationalUniverses.Hereditary.TransitiveClass ops.mem C →
+        OperationalUniverses.LComparison.AlmostUniversal ops C →
+          OperationalUniverses.GodelBasis.Closed ops C → self.isInnerModel C
+  OperationalUniverses.LComparison.InnerModelFacts.minimality : ∀ (C : U → Prop),
+      self.isInnerModel C → ∀ (x : U), self.constructible x → C x
+constructor:
+  OperationalUniverses.LComparison.InnerModelFacts.mk.{u} {U : Type u}
+    {ops : OperationalUniverses.StageClosure.SetOps U} (constructible : U → Prop) (isInnerModel : (U → Prop) → Prop)
+    (constructible_transitive : OperationalUniverses.Hereditary.TransitiveClass ops.mem constructible)
+    (criterion :
+      ∀ (C : OperationalUniverses.Hereditary.Pred U),
+        OperationalUniverses.Hereditary.TransitiveClass ops.mem C →
+          OperationalUniverses.LComparison.AlmostUniversal ops C →
+            OperationalUniverses.GodelBasis.Closed ops C → isInnerModel C)
+    (minimality : ∀ (C : U → Prop), isInnerModel C → ∀ (x : U), constructible x → C x) :
+    OperationalUniverses.LComparison.InnerModelFacts ops
+structure OperationalUniverses.GodelBasis.Closed.{u} {U : Type u} (ops : OperationalUniverses.StageClosure.SetOps U)
+  (C : U → Prop) : Prop
+number of parameters: 3
+fields:
+  OperationalUniverses.GodelBasis.Closed.unorderedPair : ∀ (X Y : U),
+      C X → C Y → ∃ Z, C Z ∧ ∀ (z : U), ops.mem z Z ↔ z = X ∨ z = Y
+  OperationalUniverses.GodelBasis.Closed.product : ∀ (X Y : U),
+      C X → C Y → ∃ Z, C Z ∧ ∀ (z : U), ops.mem z Z ↔ ∃ a b, ops.mem a X ∧ ops.mem b Y ∧ z = ops.pair a b
+  OperationalUniverses.GodelBasis.Closed.epsilon : ∀ (X Y : U),
+      C X → C Y → ∃ Z, C Z ∧ ∀ (z : U), ops.mem z Z ↔ ∃ a b, ops.mem a X ∧ ops.mem b Y ∧ ops.mem a b ∧ z = ops.pair a b
+  OperationalUniverses.GodelBasis.Closed.difference : ∀ (X Y : U),
+      C X → C Y → ∃ Z, C Z ∧ ∀ (z : U), ops.mem z Z ↔ ops.mem z X ∧ ¬ops.mem z Y
+  OperationalUniverses.GodelBasis.Closed.intersection : ∀ (X Y : U),
+      C X → C Y → ∃ Z, C Z ∧ ∀ (z : U), ops.mem z Z ↔ ops.mem z X ∧ ops.mem z Y
+  OperationalUniverses.GodelBasis.Closed.unionSet : ∀ (X : U),
+      C X → ∃ Z, C Z ∧ ∀ (z : U), ops.mem z Z ↔ ∃ y, ops.mem y X ∧ ops.mem z y
+  OperationalUniverses.GodelBasis.Closed.domain : ∀ (X : U),
+      C X → ∃ Z, C Z ∧ ∀ (z : U), ops.mem z Z ↔ ∃ y, ops.mem (ops.pair z y) X
+  OperationalUniverses.GodelBasis.Closed.converse : ∀ (X : U),
+      C X → ∃ Z, C Z ∧ ∀ (z : U), ops.mem z Z ↔ ∃ a b, ops.mem (ops.pair a b) X ∧ z = ops.pair b a
+  OperationalUniverses.GodelBasis.Closed.swap23 : ∀ (X : U),
+      C X →
+        ∃ Z,
+          C Z ∧ ∀ (z : U), ops.mem z Z ↔ ∃ a b c, ops.mem (ops.pair (ops.pair a b) c) X ∧ z = ops.pair (ops.pair a c) b
+  OperationalUniverses.GodelBasis.Closed.cycle : ∀ (X : U),
+      C X →
+        ∃ Z,
+          C Z ∧ ∀ (z : U), ops.mem z Z ↔ ∃ a b c, ops.mem (ops.pair (ops.pair a b) c) X ∧ z = ops.pair (ops.pair c a) b
+constructor:
+  OperationalUniverses.GodelBasis.Closed.mk.{u} {U : Type u} {ops : OperationalUniverses.StageClosure.SetOps U}
+    {C : U → Prop} (unorderedPair : ∀ (X Y : U), C X → C Y → ∃ Z, C Z ∧ ∀ (z : U), ops.mem z Z ↔ z = X ∨ z = Y)
+    (product :
+      ∀ (X Y : U), C X → C Y → ∃ Z, C Z ∧ ∀ (z : U), ops.mem z Z ↔ ∃ a b, ops.mem a X ∧ ops.mem b Y ∧ z = ops.pair a b)
+    (epsilon :
+      ∀ (X Y : U),
+        C X →
+          C Y → ∃ Z, C Z ∧ ∀ (z : U), ops.mem z Z ↔ ∃ a b, ops.mem a X ∧ ops.mem b Y ∧ ops.mem a b ∧ z = ops.pair a b)
+    (difference : ∀ (X Y : U), C X → C Y → ∃ Z, C Z ∧ ∀ (z : U), ops.mem z Z ↔ ops.mem z X ∧ ¬ops.mem z Y)
+    (intersection : ∀ (X Y : U), C X → C Y → ∃ Z, C Z ∧ ∀ (z : U), ops.mem z Z ↔ ops.mem z X ∧ ops.mem z Y)
+    (unionSet : ∀ (X : U), C X → ∃ Z, C Z ∧ ∀ (z : U), ops.mem z Z ↔ ∃ y, ops.mem y X ∧ ops.mem z y)
+    (domain : ∀ (X : U), C X → ∃ Z, C Z ∧ ∀ (z : U), ops.mem z Z ↔ ∃ y, ops.mem (ops.pair z y) X)
+    (converse : ∀ (X : U), C X → ∃ Z, C Z ∧ ∀ (z : U), ops.mem z Z ↔ ∃ a b, ops.mem (ops.pair a b) X ∧ z = ops.pair b a)
+    (swap23 :
+      ∀ (X : U),
+        C X →
+          ∃ Z,
+            C Z ∧
+              ∀ (z : U), ops.mem z Z ↔ ∃ a b c, ops.mem (ops.pair (ops.pair a b) c) X ∧ z = ops.pair (ops.pair a c) b)
+    (cycle :
+      ∀ (X : U),
+        C X →
+          ∃ Z,
+            C Z ∧
+              ∀ (z : U), ops.mem z Z ↔ ∃ a b c, ops.mem (ops.pair (ops.pair a b) c) X ∧ z = ops.pair (ops.pair c a) b) :
+    OperationalUniverses.GodelBasis.Closed ops C
+structure OperationalUniverses.BinaryODBridge.FaithfulSetSemantics.{u} {U : Type u}
+  (ops : OperationalUniverses.StageClosure.SetOps U) : Prop
+number of parameters: 2
+fields:
+  OperationalUniverses.BinaryODBridge.FaithfulSetSemantics.extensionality : ∀ {a b : U},
+      OperationalUniverses.BinaryODBridge.elements ops a = OperationalUniverses.BinaryODBridge.elements ops b → a = b
+  OperationalUniverses.BinaryODBridge.FaithfulSetSemantics.pair_injective : OperationalUniverses.Relational.PairInjective
+      ops.pair
+  OperationalUniverses.BinaryODBridge.FaithfulSetSemantics.singleton_elements : ∀ (a : U),
+      OperationalUniverses.BinaryODBridge.elements ops (ops.singleton a) = OperationalUniverses.BinaryLowering.one a
+  OperationalUniverses.BinaryODBridge.FaithfulSetSemantics.intersection_elements : ∀ (a b : U),
+      OperationalUniverses.BinaryODBridge.elements ops (ops.intersection a b) =
+        OperationalUniverses.BinaryLowering.sInter (OperationalUniverses.BinaryODBridge.elements ops a)
+          (OperationalUniverses.BinaryODBridge.elements ops b)
+  OperationalUniverses.BinaryODBridge.FaithfulSetSemantics.difference_elements : ∀ (a b : U),
+      OperationalUniverses.BinaryODBridge.elements ops (ops.difference a b) =
+        OperationalUniverses.BinaryLowering.sDiff (OperationalUniverses.BinaryODBridge.elements ops a)
+          (OperationalUniverses.BinaryODBridge.elements ops b)
+  OperationalUniverses.BinaryODBridge.FaithfulSetSemantics.product_elements : ∀ (a b : U),
+      OperationalUniverses.BinaryODBridge.elements ops (ops.product a b) =
+        OperationalUniverses.BinaryLowering.sProduct ops.pair (OperationalUniverses.BinaryODBridge.elements ops a)
+          (OperationalUniverses.BinaryODBridge.elements ops b)
+  OperationalUniverses.BinaryODBridge.FaithfulSetSemantics.domain_elements : ∀ (a : U),
+      OperationalUniverses.BinaryODBridge.elements ops (ops.domain a) =
+        OperationalUniverses.BinaryLowering.sDomain ops.pair (OperationalUniverses.BinaryODBridge.elements ops a)
+  OperationalUniverses.BinaryODBridge.FaithfulSetSemantics.converse_elements : ∀ (a : U),
+      OperationalUniverses.BinaryODBridge.elements ops (ops.converse a) =
+        OperationalUniverses.BinaryLowering.sConverse ops.pair (OperationalUniverses.BinaryODBridge.elements ops a)
+  OperationalUniverses.BinaryODBridge.FaithfulSetSemantics.compose_elements : ∀ (a b : U),
+      OperationalUniverses.BinaryODBridge.elements ops (ops.compose a b) =
+        OperationalUniverses.BinaryLowering.sCompose ops.pair (OperationalUniverses.BinaryODBridge.elements ops a)
+          (OperationalUniverses.BinaryODBridge.elements ops b)
+  OperationalUniverses.BinaryODBridge.FaithfulSetSemantics.proj1_elements : ∀ (X : U),
+      OperationalUniverses.BinaryODBridge.elements ops (ops.proj1 X) =
+        OperationalUniverses.Relational.encodeRel ops.pair
+          (OperationalUniverses.Relational.fstProj ops.pair (OperationalUniverses.BinaryODBridge.elements ops X))
+  OperationalUniverses.BinaryODBridge.FaithfulSetSemantics.proj2_elements : ∀ (X : U),
+      OperationalUniverses.BinaryODBridge.elements ops (ops.proj2 X) =
+        OperationalUniverses.Relational.encodeRel ops.pair
+          (OperationalUniverses.Relational.sndProj ops.pair (OperationalUniverses.BinaryODBridge.elements ops X))
+  OperationalUniverses.BinaryODBridge.FaithfulSetSemantics.membershipRel_elements : ∀ (X : U),
+      OperationalUniverses.BinaryODBridge.elements ops (ops.membershipRel X) =
+        OperationalUniverses.Relational.encodeRel ops.pair
+          (OperationalUniverses.BinaryLowering.ambientMembership ops.mem
+            (OperationalUniverses.BinaryODBridge.elements ops X))
+constructor:
+  OperationalUniverses.BinaryODBridge.FaithfulSetSemantics.mk.{u} {U : Type u}
+    {ops : OperationalUniverses.StageClosure.SetOps U}
+    (extensionality :
+      ∀ {a b : U},
+        OperationalUniverses.BinaryODBridge.elements ops a = OperationalUniverses.BinaryODBridge.elements ops b → a = b)
+    (pair_injective : OperationalUniverses.Relational.PairInjective ops.pair)
+    (singleton_elements :
+      ∀ (a : U),
+        OperationalUniverses.BinaryODBridge.elements ops (ops.singleton a) = OperationalUniverses.BinaryLowering.one a)
+    (intersection_elements :
+      ∀ (a b : U),
+        OperationalUniverses.BinaryODBridge.elements ops (ops.intersection a b) =
+          OperationalUniverses.BinaryLowering.sInter (OperationalUniverses.BinaryODBridge.elements ops a)
+            (OperationalUniverses.BinaryODBridge.elements ops b))
+    (difference_elements :
+      ∀ (a b : U),
+        OperationalUniverses.BinaryODBridge.elements ops (ops.difference a b) =
+          OperationalUniverses.BinaryLowering.sDiff (OperationalUniverses.BinaryODBridge.elements ops a)
+            (OperationalUniverses.BinaryODBridge.elements ops b))
+    (product_elements :
+      ∀ (a b : U),
+        OperationalUniverses.BinaryODBridge.elements ops (ops.product a b) =
+          OperationalUniverses.BinaryLowering.sProduct ops.pair (OperationalUniverses.BinaryODBridge.elements ops a)
+            (OperationalUniverses.BinaryODBridge.elements ops b))
+    (domain_elements :
+      ∀ (a : U),
+        OperationalUniverses.BinaryODBridge.elements ops (ops.domain a) =
+          OperationalUniverses.BinaryLowering.sDomain ops.pair (OperationalUniverses.BinaryODBridge.elements ops a))
+    (converse_elements :
+      ∀ (a : U),
+        OperationalUniverses.BinaryODBridge.elements ops (ops.converse a) =
+          OperationalUniverses.BinaryLowering.sConverse ops.pair (OperationalUniverses.BinaryODBridge.elements ops a))
+    (compose_elements :
+      ∀ (a b : U),
+        OperationalUniverses.BinaryODBridge.elements ops (ops.compose a b) =
+          OperationalUniverses.BinaryLowering.sCompose ops.pair (OperationalUniverses.BinaryODBridge.elements ops a)
+            (OperationalUniverses.BinaryODBridge.elements ops b))
+    (proj1_elements :
+      ∀ (X : U),
+        OperationalUniverses.BinaryODBridge.elements ops (ops.proj1 X) =
+          OperationalUniverses.Relational.encodeRel ops.pair
+            (OperationalUniverses.Relational.fstProj ops.pair (OperationalUniverses.BinaryODBridge.elements ops X)))
+    (proj2_elements :
+      ∀ (X : U),
+        OperationalUniverses.BinaryODBridge.elements ops (ops.proj2 X) =
+          OperationalUniverses.Relational.encodeRel ops.pair
+            (OperationalUniverses.Relational.sndProj ops.pair (OperationalUniverses.BinaryODBridge.elements ops X)))
+    (membershipRel_elements :
+      ∀ (X : U),
+        OperationalUniverses.BinaryODBridge.elements ops (ops.membershipRel X) =
+          OperationalUniverses.Relational.encodeRel ops.pair
+            (OperationalUniverses.BinaryLowering.ambientMembership ops.mem
+              (OperationalUniverses.BinaryODBridge.elements ops X))) :
+    OperationalUniverses.BinaryODBridge.FaithfulSetSemantics ops
+structure OperationalUniverses.DefinableNaming.SeedGraphs.{u} {U : Type u}
+  (ops : OperationalUniverses.StageClosure.SetOps U) : Prop
+number of parameters: 2
+fields:
+  OperationalUniverses.DefinableNaming.SeedGraphs.empty : OperationalUniverses.DefinableClosure.FirstOrderDefinable
+      ops.mem fun x => ops.empty
+  OperationalUniverses.DefinableNaming.SeedGraphs.singleton : OperationalUniverses.DefinableClosure.FirstOrderDefinable
+      ops.mem fun a => ops.singleton (a 0)
+  OperationalUniverses.DefinableNaming.SeedGraphs.membershipRel : OperationalUniverses.DefinableClosure.FirstOrderDefinable
+      ops.mem fun a => ops.membershipRel (a 0)
+  OperationalUniverses.DefinableNaming.SeedGraphs.proj1 : OperationalUniverses.DefinableClosure.FirstOrderDefinable
+      ops.mem fun a => ops.proj1 (a 0)
+  OperationalUniverses.DefinableNaming.SeedGraphs.proj2 : OperationalUniverses.DefinableClosure.FirstOrderDefinable
+      ops.mem fun a => ops.proj2 (a 0)
+constructor:
+  OperationalUniverses.DefinableNaming.SeedGraphs.mk.{u} {U : Type u} {ops : OperationalUniverses.StageClosure.SetOps U}
+    (empty : OperationalUniverses.DefinableClosure.FirstOrderDefinable ops.mem fun x => ops.empty)
+    (singleton : OperationalUniverses.DefinableClosure.FirstOrderDefinable ops.mem fun a => ops.singleton (a 0))
+    (membershipRel : OperationalUniverses.DefinableClosure.FirstOrderDefinable ops.mem fun a => ops.membershipRel (a 0))
+    (proj1 : OperationalUniverses.DefinableClosure.FirstOrderDefinable ops.mem fun a => ops.proj1 (a 0))
+    (proj2 : OperationalUniverses.DefinableClosure.FirstOrderDefinable ops.mem fun a => ops.proj2 (a 0)) :
+    OperationalUniverses.DefinableNaming.SeedGraphs ops
+structure OperationalUniverses.DefinableNaming.OperationGraphs.{u} {U : Type u}
+  (ops : OperationalUniverses.StageClosure.SetOps U) : Prop
+number of parameters: 2
+fields:
+  OperationalUniverses.DefinableNaming.OperationGraphs.intersection : OperationalUniverses.DefinableClosure.FirstOrderDefinable
+      ops.mem fun a => ops.intersection (a 0) (a 1)
+  OperationalUniverses.DefinableNaming.OperationGraphs.difference : OperationalUniverses.DefinableClosure.FirstOrderDefinable
+      ops.mem fun a => ops.difference (a 0) (a 1)
+  OperationalUniverses.DefinableNaming.OperationGraphs.product : OperationalUniverses.DefinableClosure.FirstOrderDefinable
+      ops.mem fun a => ops.product (a 0) (a 1)
+  OperationalUniverses.DefinableNaming.OperationGraphs.domain : OperationalUniverses.DefinableClosure.FirstOrderDefinable
+      ops.mem fun a => ops.domain (a 0)
+  OperationalUniverses.DefinableNaming.OperationGraphs.converse : OperationalUniverses.DefinableClosure.FirstOrderDefinable
+      ops.mem fun a => ops.converse (a 0)
+  OperationalUniverses.DefinableNaming.OperationGraphs.compose : OperationalUniverses.DefinableClosure.FirstOrderDefinable
+      ops.mem fun a => ops.compose (a 0) (a 1)
+  OperationalUniverses.DefinableNaming.OperationGraphs.unionSet : OperationalUniverses.DefinableClosure.FirstOrderDefinable
+      ops.mem fun a => ops.unionSet (a 0)
+constructor:
+  OperationalUniverses.DefinableNaming.OperationGraphs.mk.{u} {U : Type u}
+    {ops : OperationalUniverses.StageClosure.SetOps U}
+    (intersection :
+      OperationalUniverses.DefinableClosure.FirstOrderDefinable ops.mem fun a => ops.intersection (a 0) (a 1))
+    (difference : OperationalUniverses.DefinableClosure.FirstOrderDefinable ops.mem fun a => ops.difference (a 0) (a 1))
+    (product : OperationalUniverses.DefinableClosure.FirstOrderDefinable ops.mem fun a => ops.product (a 0) (a 1))
+    (domain : OperationalUniverses.DefinableClosure.FirstOrderDefinable ops.mem fun a => ops.domain (a 0))
+    (converse : OperationalUniverses.DefinableClosure.FirstOrderDefinable ops.mem fun a => ops.converse (a 0))
+    (compose : OperationalUniverses.DefinableClosure.FirstOrderDefinable ops.mem fun a => ops.compose (a 0) (a 1))
+    (unionSet : OperationalUniverses.DefinableClosure.FirstOrderDefinable ops.mem fun a => ops.unionSet (a 0)) :
+    OperationalUniverses.DefinableNaming.OperationGraphs ops
+def OperationalUniverses.OrdinalDefinability.ReflectsOrdinalDefinitions.{u, v} : {U : Type u} →
+  {I : Type v} → (U → U → Prop) → (U → Prop) → (I → OperationalUniverses.ClassOf U) → Prop :=
+fun {U} {I} mem isOrdinal domains =>
+  ∀ (x : U),
+    OperationalUniverses.OrdinalDefinability.SemanticOD mem isOrdinal x →
+      ∃ i, OperationalUniverses.OrdinalDefinability.LocalOrdinalName mem (domains i) isOrdinal x
+def OperationalUniverses.OrdinalDefinability.RealizesCompiledSingletons.{u, v, w} : {U : Type u} →
+  {I : Type v} →
+    (U → U → Prop) →
+      (U → Prop) →
+        (I → OperationalUniverses.ClassOf U) →
+          OperationalUniverses.Signature U → (I → OperationalUniverses.ClassOf U) → (U → U) → Prop :=
+fun {U} {I} mem isOrdinal domains sig seed singleton =>
+  ∀ (i : I) (n : ℕ) (params : OperationalUniverses.FormulaCompiler.Assignment U n)
+    (p : OperationalUniverses.FormulaCompiler.Formula (n + 1)) (x : U),
+    (∀ (j : Fin n), isOrdinal (params j)) →
+      OperationalUniverses.FormulaCompiler.TupleIn (domains i) params →
+        (OperationalUniverses.FormulaCompiler.parameterSection mem (domains i)
+              (OperationalUniverses.FormulaCompiler.compile p) params =
+            fun y => y = x) →
+          OperationalUniverses.Generated sig (seed i) (singleton x)
+'OperationalUniverses.ConcreteZF.QR.pair_fst_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalUniverses.ConcreteZF.QR.pair_firstOrderDefinable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalUniverses.ConcreteZF.ordinalSet_rank_of_isOrdinal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConcreteZF.Reflection.exists_reflecting_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcreteZF.RankDomainDefinability.rankDomainFormula_defines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalUniverses.ConcreteZF.relationalUniverse_transitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalUniverses.ConcreteZF.relationalUniverse_almostUniversal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalUniverses.ConcreteZF.relationalUniverse_godelClosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalUniverses.ConcreteZF.namedOD_eq_OD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalUniverses.ConcreteZF.namedHOD_eq_HOD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalUniverses.ConcreteZF.mem_HStage_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalUniverses.ConcreteZF.exists_HStage_iff_HOD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalUniverses.ConcreteZF.RelationalReflection.exists_reflecting_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalUniverses.ConcreteZF.RelationalReflection.separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalUniverses.ConcreteZF.RelationalReflection.replacement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalUniverses.ConcreteZF.RelationalReflection.relative_powerset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalUniverses.ConcreteZF.relationalUniverse_innerModel_properties' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalUniverses.ConcreteZF.Constructibility.constructible_innerModel_properties' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalUniverses.ConcreteZF.mem_Def_relationalUniverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalUniverses.ConcreteZF.FiniteTrace.derivable_iff_hasTrace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalUniverses.ConcreteZF.FiniteTrace.derivationFormula_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalUniverses.ConcreteZF.OriginalRules.derivable_iff_relGenerated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalUniverses.ConcreteZF.OriginalRules.relationalHull_constructible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalUniverses.ConcreteZF.ClassRecursion.stage_and_history_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalUniverses.ConcreteZF.R_stage_constructible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalUniverses.ConcreteZF.relationalUniverse_subset_constructible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalUniverses.ConcreteZF.CodedDef.def_relational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalUniverses.ConcreteZF.CodedDef.defGraph_relational' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalUniverses.ConcreteZF.L_stage_relational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalUniverses.ConcreteZF.constructible_subset_relationalUniverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalUniverses.ConcreteZF.relationalUniverse_eq_constructible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalUniverses.ConcreteZF.exists_R_iff_constructible' depends on axioms: [propext, Classical.choice, Quot.sound]
+OperationalUniverses.ConcreteZF.namedOD_eq_OD : OperationalUniverses.ConcreteZF.NamedOD =
+  OperationalUniverses.ConcreteZF.OD
+OperationalUniverses.ConcreteZF.namedHOD_eq_HOD : OperationalUniverses.ConcreteZF.NamedHOD =
+  OperationalUniverses.ConcreteZF.HOD
+OperationalUniverses.ConcreteZF.mem_HStage_iff : ∀ (α : Ordinal.{u_1}) (x : ZFSet.{u_1}),
+  x ∈ OperationalUniverses.ConcreteZF.HStage α ↔ x ∈ ConcreteZF.rankDomain α ∧ OperationalUniverses.ConcreteZF.HOD x
+OperationalUniverses.ConcreteZF.exists_HStage_iff_HOD : ∀ (x : ZFSet.{u_1}),
+  (∃ α, x ∈ OperationalUniverses.ConcreteZF.HStage α) ↔ OperationalUniverses.ConcreteZF.HOD x
+OperationalUniverses.ConcreteZF.relationalUniverse_innerModel_properties : OperationalUniverses.ConcreteZF.TransitiveZFClass
+    OperationalUniverses.ConcreteZF.RelationalUniverse ∧
+  ∀ (x : ZFSet.{u_1}), x.IsOrdinal → OperationalUniverses.ConcreteZF.RelationalUniverse x
+OperationalUniverses.ConcreteZF.Constructibility.constructible_innerModel_properties : OperationalUniverses.ConcreteZF.TransitiveZFClass
+    OperationalUniverses.ConcreteZF.Constructibility.Constructible ∧
+  ∀ (x : ZFSet.{u_1}), x.IsOrdinal → OperationalUniverses.ConcreteZF.Constructibility.Constructible x
+OperationalUniverses.ConcreteZF.R_stage_constructible : ∀ (α : Ordinal.{u_1}),
+  OperationalUniverses.ConcreteZF.Constructibility.Constructible
+    (OperationalUniverses.ConcreteZF.R OperationalUniverses.ConcreteZF.qrOps α)
+@OperationalUniverses.ConcreteZF.relationalUniverse_subset_constructible : ∀ {x : ZFSet.{u_1}},
+  OperationalUniverses.ConcreteZF.RelationalUniverse x →
+    OperationalUniverses.ConcreteZF.Constructibility.Constructible x
+OperationalUniverses.ConcreteZF.relationalUniverse_eq_constructible : OperationalUniverses.ConcreteZF.RelationalUniverse =
+  OperationalUniverses.ConcreteZF.Constructibility.Constructible
+OperationalUniverses.ConcreteZF.exists_R_iff_constructible : ∀ (x : ZFSet.{u_1}),
+  (∃ α, x ∈ OperationalUniverses.ConcreteZF.R OperationalUniverses.ConcreteZF.qrOps α) ↔
+    OperationalUniverses.ConcreteZF.Constructibility.Constructible x
+@[reducible] def OperationalUniverses.ConcreteZF.OD.{u} : ZFSet.{u} → Prop :=
+fun x => OperationalUniverses.OrdinalDefinability.SemanticOD (fun a b => a ∈ b) ZFSet.IsOrdinal x
+@[reducible] def OperationalUniverses.ConcreteZF.HOD.{u} : ZFSet.{u} → Prop :=
+fun x => OperationalUniverses.OrdinalDefinability.SemanticHOD (fun a b => a ∈ b) ZFSet.IsOrdinal x
+def OperationalUniverses.ConcreteZF.NamedOD.{u} : ZFSet.{u} → Prop :=
+OperationalUniverses.OrdinalDefinability.OperationalOD
+  (OperationalUniverses.RelationalSignature.signature OperationalUniverses.ConcreteZF.qrOps)
+  OperationalUniverses.ConcreteZF.namingSeed
+def OperationalUniverses.ConcreteZF.HStage.{u} : Ordinal.{u} → ZFSet.{u} :=
+fun α => OperationalUniverses.ConcreteZF.acceptedStage OperationalUniverses.ConcreteZF.NamedOD α
+structure OperationalUniverses.ConcreteZF.TransitiveZFClass.{u} (C : ZFSet.{u} → Prop) : Prop
+number of parameters: 1
+fields:
+  OperationalUniverses.ConcreteZF.TransitiveZFClass.transitive : OperationalUniverses.Hereditary.TransitiveClass
+      (fun x y => x ∈ y) C
+  OperationalUniverses.ConcreteZF.TransitiveZFClass.extensionality : ∀ (a b : ZFSet.{u}),
+      C a → C b → (∀ (z : ZFSet.{u}), C z → (z ∈ a ↔ z ∈ b)) → a = b
+  OperationalUniverses.ConcreteZF.TransitiveZFClass.empty : C ∅
+  OperationalUniverses.ConcreteZF.TransitiveZFClass.pairing : ∀ (a b : ZFSet.{u}), C a → C b → C {a, b}
+  OperationalUniverses.ConcreteZF.TransitiveZFClass.unionSet : ∀ (a : ZFSet.{u}), C a → C a.sUnion
+  OperationalUniverses.ConcreteZF.TransitiveZFClass.powerSet : ∀ (a : ZFSet.{u}), C a → C (ZFSet.sep C a.powerset)
+  OperationalUniverses.ConcreteZF.TransitiveZFClass.infinity : ∃ I, C I ∧ ∅ ∈ I ∧ ∀ x ∈ I, insert x x ∈ I
+  OperationalUniverses.ConcreteZF.TransitiveZFClass.separation : ∀ {n : ℕ}
+      (p : OperationalUniverses.FormulaCompiler.Formula (n + 1))
+      (params : OperationalUniverses.FormulaCompiler.Assignment ZFSet.{u} n),
+      OperationalUniverses.FormulaCompiler.TupleIn C params →
+        ∀ (a : ZFSet.{u}),
+          C a →
+            C
+              (ZFSet.sep
+                (fun x =>
+                  OperationalUniverses.FormulaCompiler.Formula.holds (fun a b => a ∈ b) C p
+                    (OperationalUniverses.FormulaCompiler.extend x params))
+                a)
+  OperationalUniverses.ConcreteZF.TransitiveZFClass.replacement : ∀ {n : ℕ}
+      (p : OperationalUniverses.FormulaCompiler.Formula (n + 2))
+      (params : OperationalUniverses.FormulaCompiler.Assignment ZFSet.{u} n),
+      OperationalUniverses.FormulaCompiler.TupleIn C params →
+        ∀ (A : ZFSet.{u}),
+          C A →
+            (∀ x ∈ A,
+                ∃ y,
+                  C y ∧
+                    OperationalUniverses.FormulaCompiler.Formula.holds (fun a b => a ∈ b) C p
+                      (OperationalUniverses.FormulaCompiler.extend y
+                        (OperationalUniverses.FormulaCompiler.extend x params))) →
+              (∀ x ∈ A,
+                  ∀ (y z : ZFSet.{u}),
+                    C y →
+                      C z →
+                        OperationalUniverses.FormulaCompiler.Formula.holds (fun a b => a ∈ b) C p
+                            (OperationalUniverses.FormulaCompiler.extend y
+                              (OperationalUniverses.FormulaCompiler.extend x params)) →
+                          OperationalUniverses.FormulaCompiler.Formula.holds (fun a b => a ∈ b) C p
+                              (OperationalUniverses.FormulaCompiler.extend z
+                                (OperationalUniverses.FormulaCompiler.extend x params)) →
+                            y = z) →
+                ∃ B,
+                  C B ∧
+                    ∀ (y : ZFSet.{u}),
+                      y ∈ B ↔
+                        C y ∧
+                          ∃ x ∈ A,
+                            OperationalUniverses.FormulaCompiler.Formula.holds (fun a b => a ∈ b) C p
+                              (OperationalUniverses.FormulaCompiler.extend y
+                                (OperationalUniverses.FormulaCompiler.extend x params))
+  OperationalUniverses.ConcreteZF.TransitiveZFClass.foundation : ∀ (a : ZFSet.{u}),
+      C a → a ≠ ∅ → ∃ b, C b ∧ b ∈ a ∧ a ∩ b = ∅
+constructor:
+  OperationalUniverses.ConcreteZF.TransitiveZFClass.mk.{u} {C : ZFSet.{u} → Prop}
+    (transitive : OperationalUniverses.Hereditary.TransitiveClass (fun x y => x ∈ y) C)
+    (extensionality : ∀ (a b : ZFSet.{u}), C a → C b → (∀ (z : ZFSet.{u}), C z → (z ∈ a ↔ z ∈ b)) → a = b) (empty : C ∅)
+    (pairing : ∀ (a b : ZFSet.{u}), C a → C b → C {a, b}) (unionSet : ∀ (a : ZFSet.{u}), C a → C a.sUnion)
+    (powerSet : ∀ (a : ZFSet.{u}), C a → C (ZFSet.sep C a.powerset))
+    (infinity : ∃ I, C I ∧ ∅ ∈ I ∧ ∀ x ∈ I, insert x x ∈ I)
+    (separation :
+      ∀ {n : ℕ} (p : OperationalUniverses.FormulaCompiler.Formula (n + 1))
+        (params : OperationalUniverses.FormulaCompiler.Assignment ZFSet.{u} n),
+        OperationalUniverses.FormulaCompiler.TupleIn C params →
+          ∀ (a : ZFSet.{u}),
+            C a →
+              C
+                (ZFSet.sep
+                  (fun x =>
+                    OperationalUniverses.FormulaCompiler.Formula.holds (fun a b => a ∈ b) C p
+                      (OperationalUniverses.FormulaCompiler.extend x params))
+                  a))
+    (replacement :
+      ∀ {n : ℕ} (p : OperationalUniverses.FormulaCompiler.Formula (n + 2))
+        (params : OperationalUniverses.FormulaCompiler.Assignment ZFSet.{u} n),
+        OperationalUniverses.FormulaCompiler.TupleIn C params →
+          ∀ (A : ZFSet.{u}),
+            C A →
+              (∀ x ∈ A,
+                  ∃ y,
+                    C y ∧
+                      OperationalUniverses.FormulaCompiler.Formula.holds (fun a b => a ∈ b) C p
+                        (OperationalUniverses.FormulaCompiler.extend y
+                          (OperationalUniverses.FormulaCompiler.extend x params))) →
+                (∀ x ∈ A,
+                    ∀ (y z : ZFSet.{u}),
+                      C y →
+                        C z →
+                          OperationalUniverses.FormulaCompiler.Formula.holds (fun a b => a ∈ b) C p
+                              (OperationalUniverses.FormulaCompiler.extend y
+                                (OperationalUniverses.FormulaCompiler.extend x params)) →
+                            OperationalUniverses.FormulaCompiler.Formula.holds (fun a b => a ∈ b) C p
+                                (OperationalUniverses.FormulaCompiler.extend z
+                                  (OperationalUniverses.FormulaCompiler.extend x params)) →
+                              y = z) →
+                  ∃ B,
+                    C B ∧
+                      ∀ (y : ZFSet.{u}),
+                        y ∈ B ↔
+                          C y ∧
+                            ∃ x ∈ A,
+                              OperationalUniverses.FormulaCompiler.Formula.holds (fun a b => a ∈ b) C p
+                                (OperationalUniverses.FormulaCompiler.extend y
+                                  (OperationalUniverses.FormulaCompiler.extend x params)))
+    (foundation : ∀ (a : ZFSet.{u}), C a → a ≠ ∅ → ∃ b, C b ∧ b ∈ a ∧ a ∩ b = ∅) :
+    OperationalUniverses.ConcreteZF.TransitiveZFClass C
+structure OperationalUniverses.ConcreteZF.ClassRecursion.{u} (C : ZFSet.{u} → Prop) : Type (u + 1)
+number of parameters: 1
+fields:
+  OperationalUniverses.ConcreteZF.ClassRecursion.model : OperationalUniverses.ConcreteZF.TransitiveZFClass C
+  OperationalUniverses.ConcreteZF.ClassRecursion.ordinal_mem : ∀ (α : Ordinal.{u}),
+      C (OperationalUniverses.ConcreteZF.ordinalSet α)
+  OperationalUniverses.ConcreteZF.ClassRecursion.pair_mem : ∀ (a b : ZFSet.{u}),
+      C a → C b → C (OperationalUniverses.ConcreteZF.QR.pair a b)
+  OperationalUniverses.ConcreteZF.ClassRecursion.pairGraph_correct : ∀ (a b y : ZFSet.{u}),
+      C a →
+        C b →
+          C y →
+            (OperationalUniverses.FormulaCompiler.Formula.holds OperationalUniverses.ConcreteZF.QR.zmem C
+                OperationalUniverses.ConcreteZF.QR.pairGraph
+                (OperationalUniverses.FormulaCompiler.extend y
+                  (OperationalUniverses.FormulaCompiler.extend a fun x => b)) ↔
+              y = OperationalUniverses.ConcreteZF.QR.pair a b)
+  OperationalUniverses.ConcreteZF.ClassRecursion.step : ZFSet.{u} → ZFSet.{u}
+  OperationalUniverses.ConcreteZF.ClassRecursion.stepGraph : OperationalUniverses.FormulaCompiler.Formula 2
+  OperationalUniverses.ConcreteZF.ClassRecursion.step_mem : ∀ (x : ZFSet.{u}), C x → C (self.step x)
+  OperationalUniverses.ConcreteZF.ClassRecursion.stepGraph_correct : ∀ (x y : ZFSet.{u}),
+      C x →
+        C y →
+          (OperationalUniverses.FormulaCompiler.Formula.holds OperationalUniverses.ConcreteZF.QR.zmem C self.stepGraph
+              (OperationalUniverses.FormulaCompiler.extend y fun x_1 => x) ↔
+            y = self.step x)
+  OperationalUniverses.ConcreteZF.ClassRecursion.stage : Ordinal.{u} → ZFSet.{u}
+  OperationalUniverses.ConcreteZF.ClassRecursion.stage_recursion : ∀ (α : Ordinal.{u}) (z : ZFSet.{u}),
+      z ∈ self.stage α ↔ ∃ β < α, z ∈ self.step (self.stage β)
+constructor:
+  OperationalUniverses.ConcreteZF.ClassRecursion.mk.{u} {C : ZFSet.{u} → Prop}
+    (model : OperationalUniverses.ConcreteZF.TransitiveZFClass C)
+    (ordinal_mem : ∀ (α : Ordinal.{u}), C (OperationalUniverses.ConcreteZF.ordinalSet α))
+    (pair_mem : ∀ (a b : ZFSet.{u}), C a → C b → C (OperationalUniverses.ConcreteZF.QR.pair a b))
+    (pairGraph_correct :
+      ∀ (a b y : ZFSet.{u}),
+        C a →
+          C b →
+            C y →
+              (OperationalUniverses.FormulaCompiler.Formula.holds OperationalUniverses.ConcreteZF.QR.zmem C
+                  OperationalUniverses.ConcreteZF.QR.pairGraph
+                  (OperationalUniverses.FormulaCompiler.extend y
+                    (OperationalUniverses.FormulaCompiler.extend a fun x => b)) ↔
+                y = OperationalUniverses.ConcreteZF.QR.pair a b))
+    (step : ZFSet.{u} → ZFSet.{u}) (stepGraph : OperationalUniverses.FormulaCompiler.Formula 2)
+    (step_mem : ∀ (x : ZFSet.{u}), C x → C (step x))
+    (stepGraph_correct :
+      ∀ (x y : ZFSet.{u}),
+        C x →
+          C y →
+            (OperationalUniverses.FormulaCompiler.Formula.holds OperationalUniverses.ConcreteZF.QR.zmem C stepGraph
+                (OperationalUniverses.FormulaCompiler.extend y fun x_1 => x) ↔
+              y = step x))
+    (stage : Ordinal.{u} → ZFSet.{u})
+    (stage_recursion : ∀ (α : Ordinal.{u}) (z : ZFSet.{u}), z ∈ stage α ↔ ∃ β < α, z ∈ step (stage β)) :
+    OperationalUniverses.ConcreteZF.ClassRecursion C
+'ComparisonLogic.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComparisonLogic.conservative' depends on axioms: [propext, Quot.sound]
+'ComparisonLogic.syntactic_transfer' depends on axioms: [propext, Quot.sound]
+'ComparisonLogic.interpretation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComparisonLogic.target_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComparisonLogic.concrete_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ComparisonLogic.conservative : ∀ {P : Type u_1} {n : ℕ} (T : ComparisonLogic.Theory P) (p : ComparisonLogic.F P n),
+  ComparisonLogic.Der (fun {n} => ComparisonLogic.Extension fun {n} => T) []
+      (ComparisonLogic.tr (fun k => (false, k)) p) ↔
+    ComparisonLogic.Der (fun {n} => T) [] p
+ComparisonLogic.syntactic_transfer : ∀ (T : ComparisonLogic.Theory ComparisonLogic.Key),
+  (ComparisonLogic.Consistent fun {n} => T) ↔
+    ComparisonLogic.Consistent fun {n} => ComparisonLogic.Extension fun {n} => T
+@ComparisonLogic.target_model : ComparisonLogic.Models ComparisonLogic.member ComparisonLogic.expanded fun {n} =>
+  ComparisonLogic.targetTheory
+ComparisonLogic.concrete_consistency : (ComparisonLogic.Consistent fun {n} => ComparisonLogic.baseTheory) ∧
+  ComparisonLogic.Consistent fun {n} => ComparisonLogic.targetTheory

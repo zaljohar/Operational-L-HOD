@@ -1,0 +1,16 @@
+{
+  "status": "accepted in workspace mode",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "build_jobs": 2104,
+  "project_theorem_constants": 1700,
+  "audited_declarations": 76,
+  "declarations_without_axioms_in_audit": 7,
+  "allowed_axioms": ["propext","Classical.choice","Quot.sound"],
+  "solution": "SourceAudit.full",
+  "solution_sha256": "d62ca2c4856ea224fcbbed45cbf85f37b4d8786722896b9232b1515300c351a8",
+  "nested_sandbox": false,
+  "negative_control": "rejected for statement mismatch",
+  "locks_passed": 5,
+  "semantic_audits": "7 reviewed against the Operational L and HOD claims, including conservativity of the naming extension. See AUDIT.md."
+}

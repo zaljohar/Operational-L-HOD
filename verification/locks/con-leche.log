@@ -1,0 +1,20 @@
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: parse done: 7096 fold records — 7088 declarations after the 8 built-in prelude records (8 stream copies of prelude records dropped) t=0.2s (parse 0.2s)
+con-leche: install 0/7096 basis block ConLeche.BasisKind.eqK t=0.2s
+con-leche: install 1000/7096 def _private.Mathlib.SetTheory.ZFC.PSet.0.PSet.mem_sUnion.match_1_9 t=0.7s
+con-leche: install 2000/7096 theorem Lean.Grind.eqRec_heq t=0.8s
+con-leche: install 3000/7096 inductive CoheytingAlgebra t=2.4s
+con-leche: install 4000/7096 theorem Nat.dvd_antisymm t=2.6s
+con-leche: install 5000/7096 theorem OperationalUniverses.ConcreteZF.LocalFormula.iff_holds._simp_1_1 t=2.6s
+con-leche: install 6000/7096 inductive LeftCommutative t=2.7s
+con-leche: install 7000/7096 theorem ConcreteZF.RankDomainDefinability.hierarchyPairs._proof_1 t=2.8s
+con-leche: install done: 7096/7096 declarations installed, 6788 checks pending t=6.2s (install 5.9s)
+con-leche: check 1000/6788 theorem Std.Asymm.asymm t=6.4s
+con-leche: check 2000/6788 definition OperationalUniverses.SetOperationDefinability.skipOutput t=6.7s
+con-leche: check 3000/6788 theorem Subtype.coind_injective t=7.2s
+con-leche: check 4000/6788 theorem Lean.Omega.Int.add_le_iff_le_sub t=7.7s
+con-leche: check 5000/6788 theorem OperationalUniverses.ConcreteZF.Constructibility.rank_L_le._simp_1_1 t=8.3s
+con-leche: check 6000/6788 definition OperationalUniverses.Relational.Rel t=14.0s
+con-leche: check done: 6788/6788 t=17.2s (check 11.0s)
+con-leche: done: parse 0.2s, install 5.9s, check 11.0s, 1 worker t=17.2s
+con-leche: accepted 7066 declarations (--verified)

@@ -1,0 +1,240 @@
+✔ [1/44] Built OperationalUniverses.Closure (518ms)
+✔ [3/44] Built OperationalUniverses.Hereditary (602ms)
+✔ [5/44] Built OperationalUniverses.Relations (706ms)
+✔ [7/44] Built OperationalUniverses.StageClosure (713ms)
+✔ [9/185] Built OperationalUniverses.RankHierarchy (506ms)
+✔ [386/943] Built OperationalUniverses.QuineRosser (617ms)
+✔ [388/943] Built OperationalUniverses.HierarchyTransitivity (638ms)
+✔ [914/1252] Built OperationalUniverses.FormulaCompiler (914ms)
+✔ [1221/1252] Built OperationalUniverses.QRCodedHierarchy (479ms)
+✔ [1223/1252] Built OperationalUniverses.OrdinalDefinability (553ms)
+✔ [1225/1252] Built OperationalUniverses.BinaryLowering (571ms)
+✔ [1227/1258] Built OperationalUniverses.RelationalSignature (539ms)
+✔ [1229/1258] Built OperationalUniverses.DefinableClosure (595ms)
+✔ [1235/1570] Built OperationalUniverses.GodelBasis (809ms)
+✔ [1925/2104] Built OperationalUniverses.BinaryODBridge (584ms)
+⚠ [1927/2104] Built ConcreteZF.QuineRosser (1.6s)
+warning: ConcreteZF/QuineRosser.lean: imports `Mathlib.SetTheory.ZFC.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ConcreteZF/QuineRosser.lean: imports `Mathlib.Logic.Function.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1928/2104] Ran ConcreteZF.QuineRosser:irArts
+warning: ConcreteZF/QuineRosser.lean: imports `Mathlib.SetTheory.ZFC.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ConcreteZF/QuineRosser.lean: imports `Mathlib.Logic.Function.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [1964/2104] Built OperationalUniverses.LComparison (515ms)
+✔ [1968/2104] Built ConcreteZF.ReflectionLogic (582ms)
+✔ [1970/2104] Built OperationalUniverses.ActualNaming (438ms)
+✔ [1974/2104] Built OperationalUniverses.DefinableNaming (583ms)
+✔ [1978/2104] Built AuditProof.Calculus (1.2s)
+⚠ [1980/2104] Built OperationalUniverses.SetOperationDefinability (1.1s)
+warning: OperationalUniverses/SetOperationDefinability.lean:37:46: This simp argument is unused:
+  true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [iffFormula, Formula.holds, hp, hq, not_true_eq_false, not_false_eq_true, and_true, and_false,
+    false_and, iff_self, iff_false, iff_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OperationalUniverses/SetOperationDefinability.lean:37:56: This simp argument is unused:
+  false_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [iffFormula, Formula.holds, hp, hq, not_true_eq_false, not_false_eq_true, and_true, and_false,
+    true_and, iff_self, iff_false, iff_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OperationalUniverses/SetOperationDefinability.lean:70:69: This simp argument is unused:
+  extend_succ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [comprehensionGraph, forallFormula_holds, iffFormula_holds, rename_holds, skipOutput_assignment,
+    Formula.holds, extend_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [1981/2104] Built ConcreteZF.SetOperations (2.3s)
+warning: ConcreteZF/SetOperations.lean: imports `Mathlib.SetTheory.ZFC.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ConcreteZF/SetOperations.lean: imports `Mathlib.Tactic.Tauto` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1983/2104] Ran ConcreteZF.SetOperations:irArts
+warning: ConcreteZF/SetOperations.lean: imports `Mathlib.SetTheory.ZFC.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ConcreteZF/SetOperations.lean: imports `Mathlib.Tactic.Tauto` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1984/2104] Built ConcreteZF.RankDomains (1.4s)
+warning: ConcreteZF/RankDomains.lean: imports `Mathlib.SetTheory.ZFC.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ConcreteZF/RankDomains.lean: imports `Mathlib.SetTheory.Ordinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1985/2104] Ran ConcreteZF.RankDomains:irArts
+warning: ConcreteZF/RankDomains.lean: imports `Mathlib.SetTheory.ZFC.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ConcreteZF/RankDomains.lean: imports `Mathlib.SetTheory.Ordinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1986/2104] Built ConcreteZF.Hierarchy (2.2s)
+warning: ConcreteZF/Hierarchy.lean: imports `Mathlib.SetTheory.ZFC.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ConcreteZF/Hierarchy.lean: imports `Mathlib.SetTheory.Ordinal.Family` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ConcreteZF/Hierarchy.lean:148:16: `Ordinal.limitRecOn_succ` has been deprecated: Use `Ordinal.limitRecOn_add_one` instead
+
+Note: The updated constant has a different type:
+  ∀ {motive : Ordinal.{u_4} → Sort u_5} (o : Ordinal.{u_4}) (H₁ : motive 0)
+    (H₂ : (o : Ordinal.{u_4}) → motive o → motive (o + 1))
+    (H₃ : (o : Ordinal.{u_4}) → IsSuccLimit o → ((o' : Ordinal.{u_4}) → o' < o → motive o') → motive o),
+    Ordinal.limitRecOn (o + 1) H₁ H₂ H₃ = H₂ o (Ordinal.limitRecOn o H₁ H₂ H₃)
+instead of
+  ∀ {motive : Ordinal.{u_4} → Sort u_5} (o : Ordinal.{u_4}) (H₁ : motive 0)
+    (H₂ : (o : Ordinal.{u_4}) → motive o → motive (o + 1))
+    (H₃ : (o : Ordinal.{u_4}) → IsSuccLimit o → ((o' : Ordinal.{u_4}) → o' < o → motive o') → motive o),
+    Ordinal.limitRecOn (succ o) H₁ H₂ H₃ = H₂ o (Ordinal.limitRecOn o H₁ H₂ H₃)
+warning: ConcreteZF/Hierarchy.lean:158:30: This simp argument is unused:
+  Set.mem_range
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ZFSet.mem_range]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [1987/2104] Built OperationalUniverses.SetGraphNaming (454ms)
+⚠ [1988/2104] Built ConcreteZF.OrdinalCodes (1.1s)
+warning: ConcreteZF/OrdinalCodes.lean: imports `Mathlib.SetTheory.ZFC.Ordinal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ConcreteZF/OrdinalCodes.lean: imports `Mathlib.SetTheory.ZFC.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ConcreteZF/OrdinalCodes.lean: imports `Mathlib.SetTheory.Ordinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1989/2104] Built ConcreteZF.Constructible (1.6s)
+warning: ConcreteZF/Constructible.lean: imports `Mathlib.SetTheory.ZFC.Ordinal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ConcreteZF/Constructible.lean: imports `Mathlib.SetTheory.Ordinal.Family` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ConcreteZF/Constructible.lean:201:16: `Ordinal.limitRecOn_succ` has been deprecated: Use `Ordinal.limitRecOn_add_one` instead
+
+Note: The updated constant has a different type:
+  ∀ {motive : Ordinal.{u_4} → Sort u_5} (o : Ordinal.{u_4}) (H₁ : motive 0)
+    (H₂ : (o : Ordinal.{u_4}) → motive o → motive (o + 1))
+    (H₃ : (o : Ordinal.{u_4}) → IsSuccLimit o → ((o' : Ordinal.{u_4}) → o' < o → motive o') → motive o),
+    Ordinal.limitRecOn (o + 1) H₁ H₂ H₃ = H₂ o (Ordinal.limitRecOn o H₁ H₂ H₃)
+instead of
+  ∀ {motive : Ordinal.{u_4} → Sort u_5} (o : Ordinal.{u_4}) (H₁ : motive 0)
+    (H₂ : (o : Ordinal.{u_4}) → motive o → motive (o + 1))
+    (H₃ : (o : Ordinal.{u_4}) → IsSuccLimit o → ((o' : Ordinal.{u_4}) → o' < o → motive o') → motive o),
+    Ordinal.limitRecOn (succ o) H₁ H₂ H₃ = H₂ o (Ordinal.limitRecOn o H₁ H₂ H₃)
+warning: ConcreteZF/Constructible.lean:211:30: This simp argument is unused:
+  Set.mem_range
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ZFSet.mem_range]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [1991/2104] Ran ConcreteZF.Hierarchy:irArts
+warning: ConcreteZF/Hierarchy.lean: imports `Mathlib.SetTheory.ZFC.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ConcreteZF/Hierarchy.lean: imports `Mathlib.SetTheory.Ordinal.Family` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1992/2104] Ran ConcreteZF.OrdinalCodes:irArts
+warning: ConcreteZF/OrdinalCodes.lean: imports `Mathlib.SetTheory.ZFC.Ordinal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ConcreteZF/OrdinalCodes.lean: imports `Mathlib.SetTheory.ZFC.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ConcreteZF/OrdinalCodes.lean: imports `Mathlib.SetTheory.Ordinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [1993/2104] Built ConcreteZF.QRDefinability (1.4s)
+⚠ [1995/2104] Ran ConcreteZF.Constructible:irArts
+warning: ConcreteZF/Constructible.lean: imports `Mathlib.SetTheory.ZFC.Ordinal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ConcreteZF/Constructible.lean: imports `Mathlib.SetTheory.Ordinal.Family` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [1996/2104] Built OperationalUniverses (338ms)
+✔ [1997/2104] Built ConcreteZF.RankHierarchyBridge (1.4s)
+⚠ [1998/2104] Built ConcreteZF.QRRank (1.6s)
+warning: ConcreteZF/QRRank.lean: imports `Mathlib.SetTheory.ZFC.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ConcreteZF/QRRank.lean: imports `Mathlib.SetTheory.Ordinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ConcreteZF/QRRank.lean:29:46: `Ordinal.natCast_succ` has been deprecated: Use `Nat.cast_add_one` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} [inst : AddMonoidWithOne R] (n : ℕ), ↑(n + 1) = ↑n + 1
+instead of
+  ∀ (n : ℕ), ↑n.succ = succ ↑n
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.natCast_succ` to `Nat.cast_add_one x`).
+✔ [1999/2104] Built ConcreteZF.Reflection (1.5s)
+✔ [2000/2104] Built ConcreteZF.UnionRecurrences (1.4s)
+✔ [2001/2104] Built ConcreteZF.Relativization (1.7s)
+⚠ [2004/2104] Ran ConcreteZF.QRRank:irArts
+warning: ConcreteZF/QRRank.lean: imports `Mathlib.SetTheory.ZFC.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ConcreteZF/QRRank.lean: imports `Mathlib.SetTheory.Ordinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2007/2104] Built ConcreteZF.ConstructibleClosedStages (1.5s)
+✔ [2011/2104] Built ConcreteZF.ConstructibleLocal (1.5s)
+⚠ [2012/2104] Built ConcreteZF.LocalFormula (1.2s)
+warning: ConcreteZF/LocalFormula.lean:57:69: This simp argument is unused:
+  extend_succ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [comprehensionGraph, forall_holds, iff_holds, rename_holds, skipOutput_assignment, Formula.holds,
+    extend_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [2015/2104] Built ConcreteZF.RankDomainDefinability (1.8s)
+⚠ [2017/2104] Built ConcreteZF.AcceptedHierarchy (1.3s)
+warning: ConcreteZF/AcceptedHierarchy.lean: imports `Mathlib.SetTheory.Ordinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2018/2104] Ran ConcreteZF.AcceptedHierarchy:irArts
+warning: ConcreteZF/AcceptedHierarchy.lean: imports `Mathlib.SetTheory.Ordinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2019/2104] Built ConcreteZF.OperationalInstance (1.5s)
+warning: ConcreteZF/OperationalInstance.lean: imports `Mathlib.SetTheory.ZFC.Ordinal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2020/2104] Ran ConcreteZF.OperationalInstance:irArts
+warning: ConcreteZF/OperationalInstance.lean: imports `Mathlib.SetTheory.ZFC.Ordinal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2021/2104] Built ConcreteZF.ConstructibleOrdinals (1.8s)
+⚠ [2023/2104] Built ConcreteZF.QRLocal (1.8s)
+warning: ConcreteZF/QRLocal.lean: imports `Mathlib.SetTheory.ZFC.Ordinal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2024/2104] Ran ConcreteZF.QRLocal:irArts
+warning: ConcreteZF/QRLocal.lean: imports `Mathlib.SetTheory.ZFC.Ordinal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2025/2104] Built ConcreteZF.HOD (1.6s)
+✔ [2027/2104] Built ConcreteZF.RelationalReflection (1.8s)
+✔ [2029/2104] Built ConcreteZF.ConstructibleQR (1.3s)
+✔ [2031/2104] Built ConcreteZF.QRDecoding (1.5s)
+✔ [2033/2104] Built ConcreteZF.DefinableSubsets (1.3s)
+✔ [2035/2104] Built ConcreteZF.RelationalReplacement (1.5s)
+✔ [2037/2104] Built ConcreteZF.ConstructibleQRDecoding (1.1s)
+✔ [2039/2104] Built ConcreteZF.RelationalOrdinals (1.1s)
+✔ [2041/2104] Built ConcreteZF.ConstructibleRelationsBase (1.1s)
+⚠ [2043/2104] Built ConcreteZF.QRClassLocal (1.4s)
+warning: ConcreteZF/QRClassLocal.lean: imports `Mathlib.SetTheory.ZFC.Ordinal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2044/2104] Ran ConcreteZF.QRClassLocal:irArts
+warning: ConcreteZF/QRClassLocal.lean: imports `Mathlib.SetTheory.ZFC.Ordinal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2045/2104] Built ConcreteZF.RelationalZF (1.3s)
+✔ [2047/2104] Built ConcreteZF.ConstructibleRelations (1.7s)
+⚠ [2049/2104] Built ConcreteZF.FiniteTrace (1.5s)
+warning: ConcreteZF/FiniteTrace.lean:111:30: This simp argument is unused:
+  Set.mem_range
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ZFSet.mem_range, ZFSet.notMem_empty, iff_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ConcreteZF/FiniteTrace.lean:119:30: This simp argument is unused:
+  Set.mem_range
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ZFSet.mem_range, ZFSet.mem_insert_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ConcreteZF/FiniteTrace.lean:157:30: This simp argument is unused:
+  Set.mem_range
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ZFSet.mem_range]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [2051/2104] Built ConcreteZF.ConstructibleSeeds (3.0s)
+✔ [2053/2104] Built ConcreteZF.RecursionInClass (2.0s)
+✔ [2055/2104] Built ConcreteZF.ConstructibleClosure (1.2s)
+⚠ [2057/2104] Built ConcreteZF.OperationalTraces (1.5s)
+warning: ConcreteZF/OperationalTraces.lean: imports `Mathlib.Data.Finset.Lattice.Fold` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2058/2104] Ran ConcreteZF.OperationalTraces:irArts
+warning: ConcreteZF/OperationalTraces.lean: imports `Mathlib.Data.Finset.Lattice.Fold` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2059/2104] Built ConcreteZF.FiniteAssignments (1.7s)
+✔ [2061/2104] Built ConcreteZF.ConstructibleZF (1.9s)
+⚠ [2063/2104] Built ConcreteZF.OperationalTraceFormula (2.2s)
+warning: ConcreteZF/OperationalTraceFormula.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2064/2104] Ran ConcreteZF.OperationalTraceFormula:irArts
+warning: ConcreteZF/OperationalTraceFormula.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2065/2104] Built ConcreteZF.ConstructibleOperationGraphs (2.2s)
+✔ [2067/2104] Built ConcreteZF.AssignmentExtension (2.2s)
+✔ [2069/2104] Built ConcreteZF.CodedTruthSets (1.4s)
+⚠ [2071/2104] Built ConcreteZF.OriginalRules (1.9s)
+warning: ConcreteZF/OriginalRules.lean: imports `Mathlib.Tactic.DeriveFintype` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2072/2104] Ran ConcreteZF.OriginalRules:irArts
+warning: ConcreteZF/OriginalRules.lean: imports `Mathlib.Tactic.DeriveFintype` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2073/2104] Built ConcreteZF.CodedExistential (1.6s)
+✔ [2075/2104] Built ConcreteZF.CodedTruthGraphs (2.2s)
+✔ [2077/2104] Built ConcreteZF.OriginalRuleEquivalence (1.5s)
+✔ [2079/2104] Built ConcreteZF.CodedParameterSections (1.4s)
+✔ [2081/2104] Built ConcreteZF.CodedTruthDerivation (1.4s)
+✔ [2083/2104] Built ConcreteZF.ConstructibleHull (1.3s)
+✔ [2085/2104] Built ConcreteZF.CodedDefCore (1.5s)
+✔ [2087/2104] Built ConcreteZF.CodedTruthRuleGraphs (1.5s)
+✔ [2089/2104] Built ConcreteZF.CodedTruthSeedFormula (1.6s)
+✔ [2091/2104] Built ConcreteZF.CodedTruthTraceFormula (1.2s)
+✔ [2093/2104] Built ConcreteZF.CodedDef (983ms)
+✔ [2095/2104] Built ConcreteZF.LComparison (1.1s)
+✔ [2097/2104] Built ConcreteZF (1.0s)
+✔ [2100/2104] Built AuditProof.Consistency (1.5s)
+✔ [2102/2104] Built AuditProof (1.1s)
+Build completed successfully (2104 jobs).
