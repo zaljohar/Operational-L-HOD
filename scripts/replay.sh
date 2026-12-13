@@ -4,6 +4,15 @@ set -euo pipefail
 log=$1
 mkdir -p "$log"
 log=$(realpath "$log")
+if [[ -f solution.export.xz ]]; then
+  unpack=$(mktemp -d)
+  trap 'rm -f -- "$unpack"/{challenge,solution,negative}.export "$unpack"/{comparator,nanoda}.json; rmdir -- "$unpack"' EXIT
+  cp comparator.json "$unpack/"
+  for label in challenge solution negative; do
+    xz -dc -- "$label.export.xz" > "$unpack/$label.export"
+  done
+  cd "$unpack"
+fi
 sha256sum -c "$log/exports.sha256"
 run() {
   local name=$1 status=0
