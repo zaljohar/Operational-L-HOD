@@ -1,0 +1,130 @@
+import OperationalUniverses
+import ConcreteZF
+import AuditProof
+
+/- This file prints both axiom dependencies AND theorem signatures.
+An empty axiom report does not discharge explicit hypotheses. -/
+
+#print axioms OperationalUniverses.generated_le
+#print axioms OperationalUniverses.Relational.encoded_swap23_eq
+#print axioms OperationalUniverses.Relational.encoded_swap12_eq
+#print axioms OperationalUniverses.StageClosure.relGenerated_le
+#print axioms OperationalUniverses.StageClosure.seed_element
+#print axioms OperationalUniverses.StageClosure.base_set
+#print axioms OperationalUniverses.QuineRosser.pair_hereditary
+#print axioms OperationalUniverses.HierarchyTransitivity.global_transitive
+#print axioms OperationalUniverses.QRCodedHierarchy.global_transitive
+#print axioms OperationalUniverses.FormulaCompiler.compile_correct
+#print axioms OperationalUniverses.FormulaCompiler.ordinal_formula_name_iff_relational_name
+#print axioms OperationalUniverses.BinaryLowering.coord_mem
+#print axioms OperationalUniverses.BinaryLowering.lower_correct
+#print axioms OperationalUniverses.BinaryLowering.lower_mem
+#print axioms OperationalUniverses.BinaryLowering.binarySection_correct
+#print axioms OperationalUniverses.BinaryLowering.binary_unique_singleton_mem
+#print axioms OperationalUniverses.BinaryODBridge.unique_formula_singleton
+#print axioms OperationalUniverses.BinaryODBridge.realizesCompiledSingletons_of_binaryOperations
+#print axioms OperationalUniverses.RelationalSignature.local_subset_original
+#print axioms OperationalUniverses.ActualNaming.naming_realizes_compiled
+#print axioms OperationalUniverses.ActualNaming.namingOD_eq_semanticOD
+#print axioms OperationalUniverses.ActualNaming.namingHOD_eq_semanticHOD
+#print axioms OperationalUniverses.DefinableClosure.semanticOD_definable_function
+#print axioms OperationalUniverses.DefinableClosure.signature_operationSound
+#print axioms OperationalUniverses.DefinableNaming.definableNamingHOD_eq_semanticHOD
+#print axioms OperationalUniverses.SetOperationDefinability.seedGraphs_of_semantics
+#print axioms OperationalUniverses.SetOperationDefinability.operationGraphs_of_semantics
+#print axioms OperationalUniverses.SetGraphNaming.setGraphNamingHOD_eq_semanticHOD
+#print axioms OperationalUniverses.SetGraphNaming.setGraphNamingStages_exhaust_semanticHOD
+#print axioms OperationalUniverses.GodelBasis.global_godel_closed
+#print axioms OperationalUniverses.Hereditary.greatest_transitive_subclass
+#print axioms OperationalUniverses.RankHierarchy.namedStages_iff_rank_and_her
+#print axioms OperationalUniverses.LComparison.global_eq_constructible_of_bridges
+#print axioms OperationalUniverses.LComparison.qr_global_eq_constructible_of_bridges
+#print axioms OperationalUniverses.LComparison.jech_qr_global_eq_constructible_of_bridges
+#print axioms OperationalUniverses.OrdinalDefinability.operationalOD_eq_semanticOD
+#print axioms OperationalUniverses.OrdinalDefinability.operationalHOD_eq_semanticHOD
+#print axioms OperationalUniverses.OrdinalDefinability.namedStages_exhaust_semanticHOD
+
+#check @OperationalUniverses.LComparison.global_eq_constructible_of_bridges
+#check @OperationalUniverses.BinaryLowering.binary_unique_singleton_mem
+#check @OperationalUniverses.BinaryODBridge.realizesCompiledSingletons_of_binaryOperations
+#check @OperationalUniverses.ActualNaming.namingHOD_eq_semanticHOD
+#check @OperationalUniverses.DefinableNaming.definableNamingHOD_eq_semanticHOD
+#check @OperationalUniverses.SetGraphNaming.setGraphNamingHOD_eq_semanticHOD
+#check @OperationalUniverses.SetGraphNaming.setGraphNamingStages_exhaust_semanticHOD
+#check @OperationalUniverses.LComparison.jech_qr_global_eq_constructible_of_bridges
+#check @OperationalUniverses.LComparison.qr_global_eq_constructible_of_bridges
+#check @OperationalUniverses.OrdinalDefinability.operationalOD_eq_semanticOD
+#check @OperationalUniverses.OrdinalDefinability.operationalHOD_eq_semanticHOD
+#check @OperationalUniverses.OrdinalDefinability.namedStages_exhaust_semanticHOD
+
+#print OperationalUniverses.LComparison.InnerModelFacts
+#print OperationalUniverses.GodelBasis.Closed
+#print OperationalUniverses.BinaryODBridge.FaithfulSetSemantics
+#print OperationalUniverses.DefinableNaming.SeedGraphs
+#print OperationalUniverses.DefinableNaming.OperationGraphs
+#print OperationalUniverses.OrdinalDefinability.ReflectsOrdinalDefinitions
+#print OperationalUniverses.OrdinalDefinability.RealizesCompiledSingletons
+
+/-! Concrete endpoints: these discharge the former actual-universe inputs. -/
+
+#print axioms OperationalUniverses.ConcreteZF.QR.pair_fst_snd
+#print axioms OperationalUniverses.ConcreteZF.QR.pair_firstOrderDefinable
+#print axioms OperationalUniverses.ConcreteZF.ordinalSet_rank_of_isOrdinal
+#print axioms ConcreteZF.Reflection.exists_reflecting_limit
+#print axioms ConcreteZF.RankDomainDefinability.rankDomainFormula_defines
+#print axioms OperationalUniverses.ConcreteZF.relationalUniverse_transitive
+#print axioms OperationalUniverses.ConcreteZF.relationalUniverse_almostUniversal
+#print axioms OperationalUniverses.ConcreteZF.relationalUniverse_godelClosed
+#print axioms OperationalUniverses.ConcreteZF.namedOD_eq_OD
+#print axioms OperationalUniverses.ConcreteZF.namedHOD_eq_HOD
+#print axioms OperationalUniverses.ConcreteZF.mem_HStage_iff
+#print axioms OperationalUniverses.ConcreteZF.exists_HStage_iff_HOD
+#print axioms OperationalUniverses.ConcreteZF.RelationalReflection.exists_reflecting_limit
+#print axioms OperationalUniverses.ConcreteZF.RelationalReflection.separation
+#print axioms OperationalUniverses.ConcreteZF.RelationalReflection.replacement
+#print axioms OperationalUniverses.ConcreteZF.RelationalReflection.relative_powerset
+#print axioms OperationalUniverses.ConcreteZF.relationalUniverse_innerModel_properties
+#print axioms OperationalUniverses.ConcreteZF.Constructibility.constructible_innerModel_properties
+#print axioms OperationalUniverses.ConcreteZF.mem_Def_relationalUniverse
+#print axioms OperationalUniverses.ConcreteZF.FiniteTrace.derivable_iff_hasTrace
+#print axioms OperationalUniverses.ConcreteZF.FiniteTrace.derivationFormula_correct
+#print axioms OperationalUniverses.ConcreteZF.OriginalRules.derivable_iff_relGenerated
+#print axioms OperationalUniverses.ConcreteZF.OriginalRules.relationalHull_constructible
+#print axioms OperationalUniverses.ConcreteZF.ClassRecursion.stage_and_history_mem
+#print axioms OperationalUniverses.ConcreteZF.R_stage_constructible
+#print axioms OperationalUniverses.ConcreteZF.relationalUniverse_subset_constructible
+#print axioms OperationalUniverses.ConcreteZF.CodedDef.def_relational
+#print axioms OperationalUniverses.ConcreteZF.CodedDef.defGraph_relational
+#print axioms OperationalUniverses.ConcreteZF.L_stage_relational
+#print axioms OperationalUniverses.ConcreteZF.constructible_subset_relationalUniverse
+#print axioms OperationalUniverses.ConcreteZF.relationalUniverse_eq_constructible
+#print axioms OperationalUniverses.ConcreteZF.exists_R_iff_constructible
+
+#check @OperationalUniverses.ConcreteZF.namedOD_eq_OD
+#check @OperationalUniverses.ConcreteZF.namedHOD_eq_HOD
+#check @OperationalUniverses.ConcreteZF.mem_HStage_iff
+#check @OperationalUniverses.ConcreteZF.exists_HStage_iff_HOD
+#check @OperationalUniverses.ConcreteZF.relationalUniverse_innerModel_properties
+#check @OperationalUniverses.ConcreteZF.Constructibility.constructible_innerModel_properties
+#check @OperationalUniverses.ConcreteZF.R_stage_constructible
+#check @OperationalUniverses.ConcreteZF.relationalUniverse_subset_constructible
+#check @OperationalUniverses.ConcreteZF.relationalUniverse_eq_constructible
+#check @OperationalUniverses.ConcreteZF.exists_R_iff_constructible
+
+#print OperationalUniverses.ConcreteZF.OD
+#print OperationalUniverses.ConcreteZF.HOD
+#print OperationalUniverses.ConcreteZF.NamedOD
+#print OperationalUniverses.ConcreteZF.HStage
+#print OperationalUniverses.ConcreteZF.TransitiveZFClass
+#print OperationalUniverses.ConcreteZF.ClassRecursion
+
+#print axioms ComparisonLogic.sound
+#print axioms ComparisonLogic.conservative
+#print axioms ComparisonLogic.syntactic_transfer
+#print axioms ComparisonLogic.interpretation
+#print axioms ComparisonLogic.target_model
+#print axioms ComparisonLogic.concrete_consistency
+#check @ComparisonLogic.conservative
+#check @ComparisonLogic.syntactic_transfer
+#check @ComparisonLogic.target_model
+#check @ComparisonLogic.concrete_consistency
